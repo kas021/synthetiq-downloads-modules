@@ -2,8 +2,8 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "moviedb-wiki-v1",
   "name": "MovieDB",
-  "version": "0.1.0-experimental.7",
-  "minHostVersion": 18,
+  "version": "0.1.0-experimental.8",
+  "minHostVersion": 19,
   "moduleFamilyId": "moviedb_wiki_v1",
   "moduleIdentity": "SP-VID-083-MOVIEDB",
   "metadataProvider": "tmdb",
@@ -16,20 +16,18 @@
   ],
   "origins": [
     "https://www.moviedb.wiki",
+    "https://tmdb.elfhosted.com",
     "https://image.tmdb.org",
-    "https://api.vidlove.cc",
-    "https://player.vidlove.cc",
-    "https://d.sublime.st",
-    "https://a2.sublime.st",
-    "https://cache.vdrk.site",
-    "https://a2.ravenflix.st",
-    "https://c.ravenflix.st",
     "https://vidrock.net",
     "https://b.amsterdam-ece.workers.dev",
     "https://crmseraph.site",
     "https://cdn2.slowcloud.live",
     "https://ultravioletnomad.lol",
-    "https://parallelmisfit.xyz"
+    "https://parallelmisfit.xyz",
+    "https://img1.hscow.com",
+    "https://img.hscow.com",
+    "https://img1.fcxmb.com",
+    "https://img.fcxmb.com"
   ],
   "references": {
     "title": {
@@ -74,52 +72,35 @@
   },
   "capabilities": {
     "search": {
+      "combine": true,
       "primary": {
         "request": {
-          "origin": "https://www.moviedb.wiki",
-          "path": "/home/search",
-          "method": "GET",
-          "query": {
-            "q": {
-              "parameter": "query"
-            },
-            "page": {
-              "parameter": "page"
+          "origin": "https://tmdb.elfhosted.com",
+          "pathTemplate": {
+            "template": "/catalog/movie/tmdb.search/search={{query}}.json",
+            "values": {
+              "query": {
+                "parameter": "query"
+              }
             }
           },
+          "method": "GET",
           "headers": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Accept": "application/json",
-            "Referer": "https://www.moviedb.wiki/"
+            "Accept": "application/json"
           }
         },
         "response": {
-          "format": "htmlRows",
-          "collectionSelector": "article.poster-card",
-          "fields": {
-            "id": {
-              "kind": "attribute",
-              "attribute": "data-id"
-            },
-            "title": {
-              "kind": "attribute",
-              "attribute": "data-title"
-            },
-            "kind": {
-              "kind": "attribute",
-              "attribute": "data-type"
-            },
-            "poster": {
-              "kind": "attribute",
-              "attribute": "data-poster"
-            }
-          }
+          "format": "stremioMeta",
+          "idPrefix": "tmdb:"
         },
         "itemsPath": "items",
         "item": {
           "id": "id",
           "title": "title",
           "kind": "kind",
+          "year": "year",
+          "genres": "genres",
           "isMovie": {
             "path": "kind",
             "equals": "movie"
@@ -127,6 +108,10 @@
           "image": {
             "kind": "field",
             "paths": "poster"
+          },
+          "backdrop": {
+            "kind": "field",
+            "paths": "background"
           },
           "href": {
             "kind": "template",
@@ -137,18 +122,67 @@
               "id": "id"
             }
           }
-        },
-        "pagination": {
-          "nextSelector": "nav.pagination a[rel=\"next\"]",
-          "nextDisabledSelector": "nav.pagination a.is-disabled[rel=\"next\"]"
         }
-      }
+      },
+      "fallbacks": [
+        {
+          "request": {
+            "origin": "https://tmdb.elfhosted.com",
+            "pathTemplate": {
+              "template": "/catalog/series/tmdb.search/search={{query}}.json",
+              "values": {
+                "query": {
+                  "parameter": "query"
+                }
+              }
+            },
+            "method": "GET",
+            "headers": {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+              "Accept": "application/json"
+            }
+          },
+          "response": {
+            "format": "stremioMeta",
+            "idPrefix": "tmdb:"
+          },
+          "itemsPath": "items",
+          "item": {
+            "id": "id",
+            "title": "title",
+            "kind": "kind",
+            "year": "year",
+            "genres": "genres",
+            "isMovie": {
+              "path": "kind",
+              "equals": "movie"
+            },
+            "image": {
+              "kind": "field",
+              "paths": "poster"
+            },
+            "backdrop": {
+              "kind": "field",
+              "paths": "background"
+            },
+            "href": {
+              "kind": "template",
+              "origin": "https://www.moviedb.wiki",
+              "template": "/home/{{kind}}/{{id}}",
+              "values": {
+                "kind": "kind",
+                "id": "id"
+              }
+            }
+          }
+        }
+      ]
     },
     "details": {
       "request": {
-        "origin": "https://www.moviedb.wiki",
+        "origin": "https://tmdb.elfhosted.com",
         "pathTemplate": {
-          "template": "/home/{{sourceId}}/{{contentId}}",
+          "template": "/meta/{{sourceId}}/tmdb:{{contentId}}.json",
           "values": {
             "sourceId": {
               "parameter": "sourceId"
@@ -161,75 +195,68 @@
         "method": "GET",
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-          "Accept": "application/json",
-          "Referer": "https://www.moviedb.wiki/"
+          "Accept": "application/json"
         }
       },
       "itemPath": "",
       "fields": {
         "title": "title",
+        "description": "description",
         "image": {
           "kind": "field",
           "paths": "poster"
         },
         "backdrop": {
           "kind": "field",
-          "paths": "backdrop"
+          "paths": "background"
         },
+        "year": "year",
+        "genres": "genres",
         "contentId": "id",
-        "type": "type",
+        "type": "kind",
         "isMovie": {
-          "path": "type",
+          "path": "kind",
           "equals": "movie"
         },
-        "seasonNumbers": {
-          "path": "seasons",
-          "itemPath": "season_number"
-        },
-        "runtime": "runtime"
+        "seasonNumbers": "seasons",
+        "runtime": "runtimeMinutes"
       },
       "response": {
-        "format": "htmlPageData",
-        "selector": {
-          "kind": "scriptText",
-          "id": "titleData",
-          "type": "application/json"
-        }
+        "format": "stremioMeta",
+        "idPrefix": "tmdb:"
       }
     },
     "episodes": {
       "source": "movieOrSeasonRequest",
       "request": {
-        "origin": "https://www.moviedb.wiki",
+        "origin": "https://tmdb.elfhosted.com",
         "pathTemplate": {
-          "template": "/home/season/{{contentId}}/{{seasonNumber}}",
+          "template": "/meta/tv/tmdb:{{contentId}}.json",
           "values": {
             "contentId": {
               "parameter": "contentId"
-            },
-            "seasonNumber": {
-              "parameter": "seasonNumber"
             }
           }
         },
         "method": "GET",
         "headers": {
           "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-          "Accept": "application/json",
-          "Referer": "https://www.moviedb.wiki/"
+          "Accept": "application/json"
         }
       },
       "response": {
-        "format": "json"
+        "format": "stremioMeta",
+        "idPrefix": "tmdb:"
       },
-      "itemsPath": "episodes",
+      "itemsPath": "videos",
+      "seasonField": "season",
       "item": {
         "id": "id",
-        "number": "episode_number",
-        "title": "name",
+        "number": "episode",
+        "title": "title",
         "image": {
           "kind": "field",
-          "paths": "still_url"
+          "paths": "thumbnail"
         }
       },
       "pagination": {}
@@ -238,7 +265,7 @@
       "alternatives": [
         {
           "id": "fallback-vidrock-movie",
-          "label": "Vidrock \u00b7 Fallback",
+          "label": "Vidrock · Fallback",
           "contentKinds": [
             "movie"
           ],
@@ -249,9 +276,9 @@
           "steps": [
             {
               "request": {
-                "origin": "https://www.moviedb.wiki",
+                "origin": "https://tmdb.elfhosted.com",
                 "pathTemplate": {
-                  "template": "/home/movie/{{contentId}}",
+                  "template": "/meta/movie/tmdb:{{contentId}}.json",
                   "values": {
                     "contentId": {
                       "parameter": "contentId"
@@ -261,17 +288,12 @@
                 "method": "GET",
                 "headers": {
                   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
+                  "Accept": "application/json"
                 }
               },
               "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
+                "format": "stremioMeta",
+                "idPrefix": "tmdb:"
               },
               "cacheWithinAttempt": true,
               "responseMatches": [
@@ -280,11 +302,11 @@
                   "parameter": "contentId"
                 },
                 {
-                  "path": "type",
+                  "path": "kind",
                   "value": "movie"
                 },
                 {
-                  "path": "type",
+                  "path": "kind",
                   "parameter": "sourceId"
                 }
               ]
@@ -325,7 +347,13 @@
               "paths": "url"
             },
             "kind": "hls",
-            "audioLanguage": "language"
+            "audioLanguage": "language",
+            "filterLanguage": "language",
+            "filterLanguageValues": {
+              "original": [
+                "english"
+              ]
+            }
           },
           "headers": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
@@ -335,13 +363,13 @@
           },
           "expectedDuration": {
             "step": 0,
-            "path": "runtime",
+            "path": "runtimeMinutes",
             "unit": "minutes"
           }
         },
         {
           "id": "fallback-vidrock-episode",
-          "label": "Vidrock \u00b7 Fallback",
+          "label": "Vidrock · Fallback",
           "contentKinds": [
             "episode"
           ],
@@ -352,13 +380,10 @@
           "steps": [
             {
               "request": {
-                "origin": "https://www.moviedb.wiki",
+                "origin": "https://tmdb.elfhosted.com",
                 "pathTemplate": {
-                  "template": "/home/{{sourceId}}/{{contentId}}",
+                  "template": "/meta/tv/tmdb:{{contentId}}.json",
                   "values": {
-                    "sourceId": {
-                      "parameter": "sourceId"
-                    },
                     "contentId": {
                       "parameter": "contentId"
                     }
@@ -367,81 +392,41 @@
                 "method": "GET",
                 "headers": {
                   "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
+                  "Accept": "application/json"
                 }
               },
               "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "tv"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/season/{{contentId}}/{{seasonNumber}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    },
-                    "seasonNumber": {
-                      "parameter": "seasonNumber"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "json"
+                "format": "stremioMeta",
+                "idPrefix": "tmdb:"
               },
               "cacheWithinAttempt": true,
               "jsonRowSelect": {
-                "itemsPath": "episodes",
+                "itemsPath": "videos",
+                "maxRows": 5000,
                 "matchField": "id",
                 "parameter": "sourceEpisodeId",
                 "resultField": "selected"
               },
               "responseMatches": [
                 {
-                  "path": "season_number",
+                  "path": "id",
+                  "parameter": "contentId"
+                },
+                {
+                  "path": "kind",
+                  "value": "tv"
+                },
+                {
+                  "path": "kind",
+                  "parameter": "sourceId"
+                },
+                {
+                  "path": "selected.season",
                   "parameter": "seasonNumber"
                 },
                 {
-                  "path": "selected.episode_number",
+                  "path": "selected.episode",
                   "parameter": "episodeNumber"
-                },
-                {
-                  "path": "selected.season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.has_aired",
-                  "value": true
                 }
               ]
             },
@@ -487,7 +472,13 @@
               "paths": "url"
             },
             "kind": "hls",
-            "audioLanguage": "language"
+            "audioLanguage": "language",
+            "filterLanguage": "language",
+            "filterLanguageValues": {
+              "original": [
+                "english"
+              ]
+            }
           },
           "headers": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
@@ -496,1378 +487,114 @@
             "Origin": "https://vidrock.net"
           },
           "expectedDuration": {
-            "step": 1,
-            "path": "selected.runtime",
-            "unit": "minutes"
-          }
-        },
-        {
-          "id": "movie-auto",
-          "label": "VidLove Auto",
-          "contentKinds": [
-            "movie"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/movie/{{contentId}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "movie"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/movie",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json"
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "contentId"
-                }
-              ]
-            }
-          ],
-          "candidateSources": [
-            {
-              "shape": "array",
-              "path": "source.qualities",
-              "candidate": {
-                "id": "quality",
-                "label": "quality",
-                "quality": "quality",
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "path": "type",
-                  "values": {
-                    "mp4": "file",
-                    "hls": "hls",
-                    "m3u8": "hls"
-                  }
-                }
-              }
-            }
-          ],
-          "headers": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
-          },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "unknown",
-                "url": {
-                  "kind": "field",
-                  "paths": "file"
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
-          },
-          "expectedDuration": {
             "step": 0,
-            "path": "runtime",
+            "path": "selected.runtimeMinutes",
             "unit": "minutes"
           }
-        },
-        {
-          "id": "movie-vidapi",
-          "label": "VidLove vidapi",
-          "contentKinds": [
-            "movie"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/movie/{{contentId}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "movie"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/movie",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json",
-                  "sources": "vidapi"
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "contentId"
-                }
-              ]
-            }
-          ],
-          "candidateSources": [
-            {
-              "shape": "array",
-              "path": "source.qualities",
-              "candidate": {
-                "id": "quality",
-                "label": "quality",
-                "quality": "quality",
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "path": "type",
-                  "values": {
-                    "mp4": "file",
-                    "hls": "hls",
-                    "m3u8": "hls"
-                  }
-                }
-              }
-            }
-          ],
+        }
+      ]
+    },
+    "feeds": {
+      "popular-movies": {
+        "request": {
+          "origin": "https://tmdb.elfhosted.com",
+          "path": "/catalog/movie/tmdb.top.json",
+          "method": "GET",
           "headers": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
-          },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "unknown",
-                "url": {
-                  "kind": "field",
-                  "paths": "file"
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
-          },
-          "expectedDuration": {
-            "step": 0,
-            "path": "runtime",
-            "unit": "minutes"
+            "Accept": "application/json"
           }
         },
-        {
-          "id": "movie-megaknight",
-          "label": "VidLove megaknight",
-          "contentKinds": [
-            "movie"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/movie/{{contentId}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "movie"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/movie",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json",
-                  "sources": "megaknight"
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "contentId"
-                }
-              ]
+        "response": {
+          "format": "stremioMeta",
+          "idPrefix": "tmdb:"
+        },
+        "itemsPath": "items",
+        "item": {
+          "id": "id",
+          "title": "title",
+          "kind": "kind",
+          "year": "year",
+          "genres": "genres",
+          "isMovie": {
+            "path": "kind",
+            "equals": "movie"
+          },
+          "image": {
+            "kind": "field",
+            "paths": "poster"
+          },
+          "backdrop": {
+            "kind": "field",
+            "paths": "background"
+          },
+          "href": {
+            "kind": "template",
+            "origin": "https://www.moviedb.wiki",
+            "template": "/home/{{kind}}/{{id}}",
+            "values": {
+              "kind": "kind",
+              "id": "id"
             }
-          ],
-          "candidateSources": [
-            {
-              "shape": "array",
-              "path": "source.qualities",
-              "candidate": {
-                "id": "quality",
-                "label": "quality",
-                "quality": "quality",
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "path": "type",
-                  "values": {
-                    "mp4": "file",
-                    "hls": "hls",
-                    "m3u8": "hls"
-                  }
-                }
-              }
-            }
-          ],
+          }
+        }
+      },
+      "popular-tv": {
+        "request": {
+          "origin": "https://tmdb.elfhosted.com",
+          "path": "/catalog/series/tmdb.top.json",
+          "method": "GET",
           "headers": {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
-          },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "unknown",
-                "url": {
-                  "kind": "field",
-                  "paths": "file"
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
-          },
-          "expectedDuration": {
-            "step": 0,
-            "path": "runtime",
-            "unit": "minutes"
+            "Accept": "application/json"
           }
         },
-        {
-          "id": "tv-auto",
-          "label": "VidLove Auto",
-          "contentKinds": [
-            "episode"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/{{sourceId}}/{{contentId}}",
-                  "values": {
-                    "sourceId": {
-                      "parameter": "sourceId"
-                    },
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "tv"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/season/{{contentId}}/{{seasonNumber}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    },
-                    "seasonNumber": {
-                      "parameter": "seasonNumber"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "cacheWithinAttempt": true,
-              "jsonRowSelect": {
-                "itemsPath": "episodes",
-                "matchField": "id",
-                "parameter": "sourceEpisodeId",
-                "resultField": "selected"
-              },
-              "responseMatches": [
-                {
-                  "path": "season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "selected.season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.has_aired",
-                  "value": true
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/tv",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json",
-                  "season": {
-                    "parameter": "seasonNumber"
-                  },
-                  "episode": {
-                    "parameter": "episodeNumber"
-                  }
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "sourceEpisodeId"
-                },
-                {
-                  "path": "meta.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "meta.season_number",
-                  "parameter": "seasonNumber"
-                }
-              ]
-            }
-          ],
-          "candidateSources": [
-            {
-              "shape": "array",
-              "path": "source.qualities",
-              "candidate": {
-                "id": "quality",
-                "label": "quality",
-                "quality": "quality",
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "path": "type",
-                  "values": {
-                    "mp4": "file",
-                    "hls": "hls",
-                    "m3u8": "hls"
-                  }
-                }
-              }
-            }
-          ],
-          "headers": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
+        "response": {
+          "format": "stremioMeta",
+          "idPrefix": "tmdb:"
+        },
+        "itemsPath": "items",
+        "item": {
+          "id": "id",
+          "title": "title",
+          "kind": "kind",
+          "year": "year",
+          "genres": "genres",
+          "isMovie": {
+            "path": "kind",
+            "equals": "movie"
           },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "unknown",
-                "url": {
-                  "kind": "field",
-                  "paths": "file"
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
+          "image": {
+            "kind": "field",
+            "paths": "poster"
           },
-          "expectedDuration": {
-            "step": 1,
-            "path": "selected.runtime",
-            "unit": "minutes"
+          "backdrop": {
+            "kind": "field",
+            "paths": "background"
+          },
+          "href": {
+            "kind": "template",
+            "origin": "https://www.moviedb.wiki",
+            "template": "/home/{{kind}}/{{id}}",
+            "values": {
+              "kind": "kind",
+              "id": "id"
+            }
           }
+        }
+      }
+    },
+    "home": {
+      "sections": [
+        {
+          "id": "popular-movies",
+          "title": "Popular movies",
+          "feedId": "popular-movies"
         },
         {
-          "id": "tv-vidapi",
-          "label": "VidLove vidapi",
-          "contentKinds": [
-            "episode"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/{{sourceId}}/{{contentId}}",
-                  "values": {
-                    "sourceId": {
-                      "parameter": "sourceId"
-                    },
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "tv"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/season/{{contentId}}/{{seasonNumber}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    },
-                    "seasonNumber": {
-                      "parameter": "seasonNumber"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "cacheWithinAttempt": true,
-              "jsonRowSelect": {
-                "itemsPath": "episodes",
-                "matchField": "id",
-                "parameter": "sourceEpisodeId",
-                "resultField": "selected"
-              },
-              "responseMatches": [
-                {
-                  "path": "season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "selected.season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.has_aired",
-                  "value": true
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/tv",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json",
-                  "season": {
-                    "parameter": "seasonNumber"
-                  },
-                  "episode": {
-                    "parameter": "episodeNumber"
-                  },
-                  "sources": "vidapi"
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "sourceEpisodeId"
-                },
-                {
-                  "path": "meta.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "meta.season_number",
-                  "parameter": "seasonNumber"
-                }
-              ]
-            }
-          ],
-          "candidateSources": [
-            {
-              "shape": "array",
-              "path": "source.qualities",
-              "candidate": {
-                "id": "quality",
-                "label": "quality",
-                "quality": "quality",
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "path": "type",
-                  "values": {
-                    "mp4": "file",
-                    "hls": "hls",
-                    "m3u8": "hls"
-                  }
-                }
-              }
-            }
-          ],
-          "headers": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
-          },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "unknown",
-                "url": {
-                  "kind": "field",
-                  "paths": "file"
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
-          },
-          "expectedDuration": {
-            "step": 1,
-            "path": "selected.runtime",
-            "unit": "minutes"
-          }
-        },
-        {
-          "id": "tv-megaknight",
-          "label": "VidLove megaknight",
-          "contentKinds": [
-            "episode"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/{{sourceId}}/{{contentId}}",
-                  "values": {
-                    "sourceId": {
-                      "parameter": "sourceId"
-                    },
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "tv"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/season/{{contentId}}/{{seasonNumber}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    },
-                    "seasonNumber": {
-                      "parameter": "seasonNumber"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "cacheWithinAttempt": true,
-              "jsonRowSelect": {
-                "itemsPath": "episodes",
-                "matchField": "id",
-                "parameter": "sourceEpisodeId",
-                "resultField": "selected"
-              },
-              "responseMatches": [
-                {
-                  "path": "season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "selected.season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.has_aired",
-                  "value": true
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/tv",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json",
-                  "season": {
-                    "parameter": "seasonNumber"
-                  },
-                  "episode": {
-                    "parameter": "episodeNumber"
-                  },
-                  "sources": "megaknight"
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "sourceEpisodeId"
-                },
-                {
-                  "path": "meta.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "meta.season_number",
-                  "parameter": "seasonNumber"
-                }
-              ]
-            }
-          ],
-          "candidateSources": [
-            {
-              "shape": "array",
-              "path": "source.qualities",
-              "candidate": {
-                "id": "quality",
-                "label": "quality",
-                "quality": "quality",
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "path": "type",
-                  "values": {
-                    "mp4": "file",
-                    "hls": "hls",
-                    "m3u8": "hls"
-                  }
-                }
-              }
-            }
-          ],
-          "headers": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
-          },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "unknown",
-                "url": {
-                  "kind": "field",
-                  "paths": "file"
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
-          },
-          "expectedDuration": {
-            "step": 1,
-            "path": "selected.runtime",
-            "unit": "minutes"
-          }
-        },
-        {
-          "id": "movie-ipcloud",
-          "label": "VidLove IPCloud",
-          "contentKinds": [
-            "movie"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/movie/{{contentId}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "movie"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/movie",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json",
-                  "sources": "ipcloud"
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "source.source",
-                  "value": "ipcloud"
-                }
-              ]
-            }
-          ],
-          "candidateSources": [
-            {
-              "shape": "object",
-              "path": "source",
-              "candidate": {
-                "id": {
-                  "value": "ipcloud"
-                },
-                "label": [
-                  "label",
-                  "source"
-                ],
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "value": "hls"
-                }
-              }
-            }
-          ],
-          "headers": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
-          },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "type",
-                "url": {
-                  "kind": "field",
-                  "paths": [
-                    "file",
-                    "url",
-                    "src"
-                  ]
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
-          },
-          "expectedDuration": {
-            "step": 0,
-            "path": "runtime",
-            "unit": "minutes"
-          }
-        },
-        {
-          "id": "tv-ipcloud",
-          "label": "VidLove IPCloud",
-          "contentKinds": [
-            "episode"
-          ],
-          "variants": [
-            "original"
-          ],
-          "responseMediaOrigins": true,
-          "steps": [
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/{{sourceId}}/{{contentId}}",
-                  "values": {
-                    "sourceId": {
-                      "parameter": "sourceId"
-                    },
-                    "contentId": {
-                      "parameter": "contentId"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "htmlPageData",
-                "selector": {
-                  "kind": "scriptText",
-                  "id": "titleData",
-                  "type": "application/json"
-                }
-              },
-              "cacheWithinAttempt": true,
-              "responseMatches": [
-                {
-                  "path": "id",
-                  "parameter": "contentId"
-                },
-                {
-                  "path": "type",
-                  "value": "tv"
-                },
-                {
-                  "path": "type",
-                  "parameter": "sourceId"
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://www.moviedb.wiki",
-                "pathTemplate": {
-                  "template": "/home/season/{{contentId}}/{{seasonNumber}}",
-                  "values": {
-                    "contentId": {
-                      "parameter": "contentId"
-                    },
-                    "seasonNumber": {
-                      "parameter": "seasonNumber"
-                    }
-                  }
-                },
-                "method": "GET",
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://www.moviedb.wiki/"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "cacheWithinAttempt": true,
-              "jsonRowSelect": {
-                "itemsPath": "episodes",
-                "matchField": "id",
-                "parameter": "sourceEpisodeId",
-                "resultField": "selected"
-              },
-              "responseMatches": [
-                {
-                  "path": "season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "selected.season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "selected.has_aired",
-                  "value": true
-                }
-              ]
-            },
-            {
-              "request": {
-                "origin": "https://api.vidlove.cc",
-                "path": "/tv",
-                "method": "GET",
-                "query": {
-                  "id": {
-                    "parameter": "contentId"
-                  },
-                  "mode": "json",
-                  "season": {
-                    "parameter": "seasonNumber"
-                  },
-                  "episode": {
-                    "parameter": "episodeNumber"
-                  },
-                  "sources": "ipcloud"
-                },
-                "headers": {
-                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-                  "Accept": "application/json",
-                  "Referer": "https://player.vidlove.cc/",
-                  "Origin": "https://player.vidlove.cc"
-                }
-              },
-              "response": {
-                "format": "json"
-              },
-              "responseMatches": [
-                {
-                  "path": "meta.id",
-                  "parameter": "sourceEpisodeId"
-                },
-                {
-                  "path": "meta.episode_number",
-                  "parameter": "episodeNumber"
-                },
-                {
-                  "path": "meta.season_number",
-                  "parameter": "seasonNumber"
-                },
-                {
-                  "path": "source.source",
-                  "value": "ipcloud"
-                }
-              ]
-            }
-          ],
-          "candidateSources": [
-            {
-              "shape": "object",
-              "path": "source",
-              "candidate": {
-                "id": {
-                  "value": "ipcloud"
-                },
-                "label": [
-                  "label",
-                  "source"
-                ],
-                "url": {
-                  "kind": "field",
-                  "paths": "url"
-                },
-                "kind": {
-                  "value": "hls"
-                }
-              }
-            }
-          ],
-          "headers": {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
-            "Referer": "https://player.vidlove.cc/"
-          },
-          "subtitlesByLanguage": {
-            "original": {
-              "itemsPath": "subtitles",
-              "responseOrigins": true,
-              "item": {
-                "id": "label",
-                "label": "label",
-                "language": "label",
-                "format": "type",
-                "url": {
-                  "kind": "field",
-                  "paths": [
-                    "file",
-                    "url",
-                    "src"
-                  ]
-                }
-              },
-              "maxScannedTracks": 256,
-              "preferredLabelPrefixes": [
-                "English"
-              ]
-            }
-          },
-          "expectedDuration": {
-            "step": 1,
-            "path": "selected.runtime",
-            "unit": "minutes"
-          }
+          "id": "popular-tv",
+          "title": "Popular TV series",
+          "feedId": "popular-tv"
         }
       ]
     }
