@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "purpose": "Technical mapping of selected Player identities to ten installable Downloads data definitions; unsupported identities remain explicit.",
-  "hostRequirement": 18,
+  "hostRequirement": 19,
   "offlineAcceptancePolicy": "All entries remain experimental and non-recommended until native device acceptance is recorded.",
   "sources": [
     {
@@ -30,6 +30,10 @@
       "sweep2026_11_15": {
         "classification": "blocked-in-this-region",
         "evidence": "HTTP 451 on search and details from the UK test network; nothing past search can be checked here. Separate-audio and AES-128 limits recorded earlier still apply."
+      },
+      "repair2026_11_30": {
+        "classification": "blocked-in-this-region",
+        "evidence": "Still HTTP 451 (legal block) from the UK test network on 30 November 2026. Not circumvented; definition unchanged. Needs a check from a network outside the UK."
       }
     },
     {
@@ -39,25 +43,29 @@
       "identity": "SP-VID-079-ALPHA-MOVIES",
       "publishedVersion": "0.2.0-beta.3",
       "playerDevelopmentVersion": "0.2.0-beta.3",
-      "downloadsDefinitionVersion": "0.1.0-experimental.6",
-      "implementation": "host12-bounded-source-definition",
+      "downloadsDefinitionVersion": "0.1.0-experimental.7",
+      "implementation": "host19-bounded-source-definition",
       "recommended": false,
       "capabilities": {
-        "browse": "shared-MovieDB-TMDB-ID-search-paged-by-declared-next-page-marker-host18;live-pages-1-5-checked-2026-11-15;generic-browse-facets-unmapped",
-        "details": "exact-title-and-media-type-preflight",
-        "seasons": "declared-season-list",
-        "episodes": "exact-sourceEpisodeId-season-and-episode-number-preflight",
-        "audio": "original-label;spoken-language-unverified",
-        "serverResolve": "Vidrock-only-bounded-AES-GCM",
-        "quality": "real-HLS-height-before-bandwidth;unknown-height-not-certified-for-cap",
+        "browse": "tmdb.elfhosted.com-public-TMDB-addon-search-movie-plus-series-combined-host19-one-page;home-popular-movies-and-tv-first-page",
+        "details": "TMDB-keyed-meta;returned-tmdb-id-and-kind-must-equal-reference",
+        "seasons": "positive-seasons-from-all-season-video-list;season-0-specials-not-offered",
+        "episodes": "exact-provider-episode-id-row;season-and-episode-numbers-must-match;per-episode-runtime",
+        "audio": "original=Vidrock-rows-labelled-English-only;other-languages-never-accepted;spoken-language-unverified;some-English-rows-carry-extra-Hindi/Tamil/Telugu-tracks",
+        "serverResolve": "Vidrock-only-bounded-AES-GCM-host19-row-bound;Lyra/Elara/Vega/Aether-on-exact-hscow/fcxmb-hosts;Nova/Astra-PNG-wrapped-and-Atlas-cdn2.ngcloud.app-HTTP502-undeclared",
+        "quality": "fixed-per-row-720p-or-480p;no-master-playlist",
         "captions": "unmapped",
-        "offlineAcceptance": "workstation-TV-transfer-decode-passed-542segments-2026-10-08;native-unverified"
+        "offlineAcceptance": "workstation-complete-transfers-2026-11-30-public-DNS-only;system-resolver-failed-DNS;native-unverified"
       },
       "technicalGap": "2026-10-17: Declare only the two observed Luna/Orion CDN origins; keep advertised quality and exact TMDB identity checks. Experimental: complete transfer and native playback evidence are recorded separately.",
-      "minimumContentHostVersion": 18,
+      "minimumContentHostVersion": 19,
       "sweep2026_11_15": {
         "classification": "inspection-only",
         "evidence": "Same Vidrock Atlas server and the same results as MovieDB: 4 of 6 inspected titles passed in the morning; Atlas media host HTTP 522 from 13:15 UTC, no complete transfer on 15 November. Other Vidrock servers are not usable: Nova and Astra wrap segments in PNG images (rejected by design); Orion serves from a different throwaway host per title (16 distinct hosts in 19 samples), which cannot be declared."
+      },
+      "repair2026_11_30": {
+        "classification": "works-on-workstation-with-public-DNS",
+        "evidence": "0.1.0-experimental.7, host 19. Complete workstation transfers, all verified (SHA-256, duration and full local decode): Shrek (813,030,844 bytes, 5575.5 s, tracks eng+hin), The Wild Robot (1,345,952,216 bytes, 6103.9 s, eng) and Stranger Things S1E1 (293,579,077 bytes, 2961.8 s, eng first of four tracks). The films used public DNS; the episode also completed on the system resolver. Other system-resolver attempts failed DNS for the Vidrock media hosts. Search identity 9/9. See SOURCE_REPAIR_2026_11_30.md."
       }
     },
     {
@@ -220,25 +228,29 @@
       "identity": "SP-VID-083-MOVIEDB",
       "playerDevelopmentVersion": "0.1.0-beta.14",
       "capabilities": {
-        "browse": "shared-MovieDB-TMDB-ID-search-paged-by-declared-next-page-marker-host18;live-pages-1-5-checked-2026-11-15;generic-browse-facets-unmapped",
-        "details": "exact-title-and-media-type-preflight",
-        "seasons": "declared-season-list",
-        "episodes": "exact-sourceEpisodeId-season-and-episode-number-preflight",
-        "audio": "original-label;spoken-language-unverified",
-        "serverResolve": "VidLove-bounded-JSON-MovieBox-direct-files-and-explicit-IPCloud-HLS",
-        "quality": "discovered-direct-file-labels-and-real-HLS-height;unknown-resolution-Original",
-        "captions": "up-to256-scan64-published-English-priority",
-        "offlineAcceptance": "current-inspection-passed;historic-placeholder-failed;native-full-transfer-unverified"
+        "browse": "tmdb.elfhosted.com-public-TMDB-addon-search-movie-plus-series-combined-host19-one-page;home-popular-movies-and-tv-first-page",
+        "details": "TMDB-keyed-meta;returned-tmdb-id-and-kind-must-equal-reference",
+        "seasons": "positive-seasons-from-all-season-video-list;season-0-specials-not-offered",
+        "episodes": "exact-provider-episode-id-row;season-and-episode-numbers-must-match;per-episode-runtime",
+        "audio": "original=Vidrock-rows-labelled-English-only;other-languages-never-accepted;spoken-language-unverified;some-English-rows-carry-extra-Hindi/Tamil/Telugu-tracks",
+        "serverResolve": "Vidrock-only-bounded-AES-GCM-host19-row-bound;Lyra/Elara/Vega/Aether-on-exact-hscow/fcxmb-hosts;Nova/Astra-PNG-wrapped-and-Atlas-cdn2.ngcloud.app-HTTP502-undeclared",
+        "quality": "fixed-per-row-720p-or-480p;no-master-playlist",
+        "captions": "unmapped",
+        "offlineAcceptance": "workstation-complete-transfers-2026-11-30-public-DNS-only;system-resolver-failed-DNS;native-unverified"
       },
       "publishedVersion": "0.1.0-beta.14",
-      "downloadsDefinitionVersion": "0.1.0-experimental.7",
-      "minimumContentHostVersion": 18,
+      "downloadsDefinitionVersion": "0.1.0-experimental.8",
+      "minimumContentHostVersion": 19,
       "recommended": false,
       "technicalGap": "2026-10-17: Retain MovieDB routes and add an explicitly labelled Vidrock fallback when upstream returns empty source data. Fallback preserves TMDB title, season, episode and runtime; manual server selection remains pinned.",
-      "implementation": "host12-bounded-source-definition",
+      "implementation": "host19-bounded-source-definition",
       "sweep2026_11_15": {
         "classification": "inspection-only",
         "evidence": "experimental.7. Pinned inspection through the Vidrock Atlas server: Breaking Bad S2E1, Inception, The Matrix and Sintel passed at 11:45-11:50 UTC; Dune: Part Two (playlist HTTP 404) and Big Buck Bunny (no Atlas row) failed. From 13:15 UTC the Atlas media host returned HTTP 522, so no complete transfer could be made on 15 November. api.vidlove.cc has not resolved since 13 November (authoritative name servers refuse the zone)."
+      },
+      "repair2026_11_30": {
+        "classification": "works-on-workstation-with-public-DNS",
+        "evidence": "0.1.0-experimental.8, host 19. Complete workstation transfers, all verified (SHA-256, duration and full local decode): Despicable Me 4 (1,285,452,062 bytes, 5667.6 s, eng), Deadpool & Wolverine (974,895,229 bytes, 7675.4 s, Hindi first and English fourth of four tracks), Game of Thrones S1E1 (466,949,993 bytes, 3697.3 s, Hindi first and English last; completed on the system resolver) and Stranger Things S1E1. The films used public DNS. Vidrock's English label does not fix track order. Search identity 9/9. See SOURCE_REPAIR_2026_11_30.md."
       }
     },
     {

@@ -24,6 +24,16 @@ Anime/Flux remove dead routes and compare media duration with the episode's stat
 
 Update the app first: **1.0.159 (160)** includes host17 and the current subtitle-less SUB handling. Module definitions alone cannot supply missing host features. Host floors remain per-entry; AniPM requires host17/app1.0.158 or newer.
 
+## 30 November 2026 movie and TV repair (not yet published)
+
+MovieDB 0.1.0-experimental.8 and Alpha Movies 0.1.0-experimental.7 need app **1.0.170 or newer with content host 19**. Older apps skip them and keep their installed definitions, which no longer work. Details: [SOURCE_REPAIR_2026_11_30.md](SOURCE_REPAIR_2026_11_30.md).
+
+- `www.moviedb.wiki` now shows a bot challenge to every request. Search, details, episodes and the runtime check now use public TMDB-keyed metadata (`tmdb.elfhosted.com`, a public instance of the open-source TMDB addon for Stremio). Downloads does not get past bot checks.
+- Saved title and film references are unchanged; titles are still identified by TMDB ID. Episode references saved before this update cannot be matched; choose the episode again.
+- MovieDB's eight VidLove routes, dead since 13 November, are removed. Both modules now use only Vidrock and accept only rows labelled English for Original audio. Hindi, Tamil, Telugu, Kannada, Korean and unlabelled rows are never used.
+- MovieDB and Alpha Movies are now near-duplicates (same requests). Both IDs are kept because they are installed; they are not two independent sources.
+- Limits: the Vidrock media hosts often fail DNS on some home routers. Synthetiq Movies remains blocked in the UK (HTTP 451). Nothing was tested on a phone.
+
 ## 15 November 2026 movie paging (published)
 
 MovieDB and Alpha Movies 0.1.0-experimental.6 declare the provider's own next-page control, so browse and search continue past the first page and stop where the provider stops. This needs host18 / app **1.0.162** or newer. Older apps skip these two entries and keep the experimental.5 definitions they already have installed; they cannot newly install either source until the app is updated. Module identities, saved references and media routes are unchanged.
@@ -48,14 +58,14 @@ MovieDB 0.1.0-experimental.7 only changes route order: the provider that answers
 | AniPM | 0.1.0-experimental.5 | 17 |
 | Synthetiq Movies | 1.0.1-experimental.4 | 6 |
 | AnimeAV1 | 0.1.0-experimental.1 | 9 |
-| MovieDB | 0.1.0-experimental.7 | 18 |
-| Alpha Movies | 0.1.0-experimental.6 | 18 |
+| MovieDB | 0.1.0-experimental.8 | 19 |
+| Alpha Movies | 0.1.0-experimental.7 | 19 |
 | Synthetiq Flux | 1.0.0-experimental.7 | 16 |
 | JustAnime | 0.1.0-experimental.3 | 16 |
 | AnimeKai | 0.1.0-experimental.3 | 16 |
 | KickAssAnime | 0.1.0-experimental.5 | 16 |
 
-All entries remain experimental and non-recommended. Definitions passing fixtures or resolving a candidate does not guarantee a full download or provider uptime. Known limits include DNS-dependent media hosts, AniPM's desktop bot challenge, AnimeAV1 origin-policy failures, Synthetiq Movies HTTP451, and rejection of image-wrapped film segments. Flux shares upstreams with Anime and is not an independent supplier.
+All entries remain experimental and non-recommended. Definitions passing fixtures or resolving a candidate does not guarantee a full download or provider uptime. Known limits include DNS-dependent media hosts (the Vidrock movie hosts fail on some home routers' DNS), AniPM's desktop bot challenge, AnimeAV1 origin-policy failures, Synthetiq Movies HTTP451, and rejection of image-wrapped film segments. Flux shares upstreams with Anime and is not an independent supplier.
 
 Complete workstation transfers and physical-device acceptance are separate. Build160 has been installed and launched on the owner's iPhone; this does not certify downloads, background operation, spoken audio, captions or offline playback on that device. SUB may be saved without a subtitle file when captioned alternatives fail; the app labels this and does not infer verified burned-in captions from a missing track.
 
