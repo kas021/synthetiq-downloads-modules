@@ -124,11 +124,12 @@
         "recommended": false,
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/moviedb.png"
       },
-      "version": "0.1.0-experimental.8",
+      "version": "0.1.0-experimental.9",
       "minHostVersion": 19,
       "minAppVersion": "1.0.170",
-      "sha256": "ead2653a64e3646b0b5b570d5b67994a739abbee9b37dd1e60bf68fd2c6c19b7",
+      "sha256": "80fe73612e0b0ea6d41f5cdd8d94fd468f65f3445b8d4daa7fd530841646b23f",
       "changelog": [
+        "0.1.0-experimental.9: Vidrock rows labelled English can carry several dubs in one stream (Hindi first, English last). Both Vidrock routes now require English audio (eng/en) for Original audio: Downloads keeps only the English audio track and refuses a row whose tracks are labelled with other languages, then tries the next row. Hosts that cannot check the audio language refuse these routes instead of saving unknown audio. Requires host 19. Same change as Alpha Movies 0.1.0-experimental.8.",
         "0.1.0-experimental.8: www.moviedb.wiki now answers every request with a bot challenge, so search, details, episodes and the runtime check use public TMDB-keyed metadata (tmdb.elfhosted.com) instead; titles keep the same TMDB identity and saved title references. The eight VidLove routes (no DNS since 13 November) and their media origins are removed. Vidrock accepts only rows labelled English for Original audio; Hindi, Tamil, Telugu, Kannada and Korean rows are never used. Adds the four exact Vidrock media hosts. Same Vidrock routes as Alpha Movies. Requires Downloads 1.0.170 / Host 19. See SOURCE_REPAIR_2026_11_30.md.",
         "0.1.0-experimental.7: The Vidrock routes are tried first. The VidLove routes stay, with the same IDs, and run afterwards: their host name has not resolved since 13 November 2026. Identity, runtime and origin checks unchanged. Host 18 unchanged. See SOURCE_SWEEP_2026_11_15.md.",
         "0.1.0-experimental.6: Browse and search continue past the first page; the end is read from the provider's own next-page control. Requires Downloads 1.0.162 / Host 18. Media routes unchanged.",
@@ -154,11 +155,12 @@
         "recommended": false,
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/alpha-movies.png"
       },
-      "version": "0.1.0-experimental.7",
+      "version": "0.1.0-experimental.8",
       "minHostVersion": 19,
       "minAppVersion": "1.0.170",
-      "sha256": "0481b167232eb88769f17ae7d4c15938822500dca0f8743c74aa5b673f2699d1",
+      "sha256": "87a4b738bb015d46eb42d3703d1f82dc31a21beedfe97baac4fc84e5292d2237",
       "changelog": [
+        "0.1.0-experimental.8: Vidrock rows labelled English can carry several dubs in one stream (Hindi first, English last). Both Vidrock routes now require English audio (eng/en) for Original audio: Downloads keeps only the English audio track and refuses a row whose tracks are labelled with other languages, then tries the next row. Hosts that cannot check the audio language refuse these routes instead of saving unknown audio. Requires host 19. Same change as MovieDB 0.1.0-experimental.9.",
         "0.1.0-experimental.7: www.moviedb.wiki now answers every request with a bot challenge, so search, details, episodes and the runtime check use public TMDB-keyed metadata (tmdb.elfhosted.com) instead; titles keep the same TMDB identity and saved title references. Vidrock accepts only rows labelled English for Original audio; other languages are never used. Adds the four exact Vidrock media hosts. Same Vidrock routes as MovieDB. Requires Downloads 1.0.170 / Host 19. See SOURCE_REPAIR_2026_11_30.md.",
         "0.1.0-experimental.6: Browse and search continue past the first page; the end is read from the provider's own next-page control. Requires Downloads 1.0.162 / Host 18. Media routes unchanged.",
         "0.1.0-experimental.5: Declares three current media origins so TV episodes resolve again. Films remain unavailable: the provider serves them only as image-wrapped segments, which Downloads rejects.",

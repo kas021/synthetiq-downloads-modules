@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "moviedb-wiki-v1",
   "name": "MovieDB",
-  "version": "0.1.0-experimental.8",
+  "version": "0.1.0-experimental.9",
   "minHostVersion": 19,
   "moduleFamilyId": "moviedb_wiki_v1",
   "moduleIdentity": "SP-VID-083-MOVIEDB",
@@ -353,6 +353,12 @@
               "original": [
                 "english"
               ]
+            },
+            "requiredAudioLanguages": {
+              "original": [
+                "eng",
+                "en"
+              ]
             }
           },
           "headers": {
@@ -477,6 +483,12 @@
             "filterLanguageValues": {
               "original": [
                 "english"
+              ]
+            },
+            "requiredAudioLanguages": {
+              "original": [
+                "eng",
+                "en"
               ]
             }
           },

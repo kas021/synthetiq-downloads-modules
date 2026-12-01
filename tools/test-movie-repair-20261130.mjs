@@ -16,8 +16,8 @@ const { CONTENT_HOST_VERSION, createContentModuleApi, parseContentModuleDefiniti
 const text = file => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 const META = 'https://tmdb.elfhosted.com';
 const MODULES = {
-  'moviedb-downloads': { version: '0.1.0-experimental.8', identity: ['moviedb-wiki-v1', 'moviedb_wiki_v1', 'SP-VID-083-MOVIEDB'], movie: 'fallback-vidrock-movie', episode: 'fallback-vidrock-episode' },
-  'alpha-movies-downloads': { version: '0.1.0-experimental.7', identity: ['alpha-movies', 'alpha_movies_v1', 'SP-VID-079-ALPHA-MOVIES'], movie: 'vidrock-movie', episode: 'vidrock-episode' },
+  'moviedb-downloads': { version: '0.1.0-experimental.9', identity: ['moviedb-wiki-v1', 'moviedb_wiki_v1', 'SP-VID-083-MOVIEDB'], movie: 'fallback-vidrock-movie', episode: 'fallback-vidrock-episode' },
+  'alpha-movies-downloads': { version: '0.1.0-experimental.8', identity: ['alpha-movies', 'alpha_movies_v1', 'SP-VID-079-ALPHA-MOVIES'], movie: 'vidrock-movie', episode: 'vidrock-episode' },
 };
 const MEDIA = ['https://img1.hscow.com', 'https://img.hscow.com', 'https://img1.fcxmb.com', 'https://img.fcxmb.com'];
 
@@ -68,7 +68,8 @@ async function accepted(api, definition, href) {
   const list = [];
   try {
     await api.download(definition, href, 'original', { includeFallbacks: true,
-      acceptCandidate: candidate => { list.push([candidate.id, candidate.audioLanguage, candidate.expectedDurationSec, new URL(candidate.url).host]); return false; } });
+      acceptCandidate: candidate => { list.push([candidate.id, candidate.audioLanguage, candidate.expectedDurationSec, new URL(candidate.url).host,
+        candidate.requiredAudioLanguages]); return false; } });
   } catch { /* exhausting the candidates ends the attempt */ }
   return list;
 }
@@ -94,6 +95,11 @@ for (const [stem, expected] of Object.entries(MODULES)) {
     assert.deepEqual([entry.version, entry.minHostVersion, entry.minAppVersion], [expected.version, 19, '1.0.170']);
     const lowered = JSON.parse(text(`modules-data/${stem}.smod.json`)); lowered.minHostVersion = 18;
     assert.throws(() => parseContentModuleDefinition(JSON.stringify(lowered)), /requires minHostVersion 19 or later/);
+    // Rows labelled English can mux several dubs (Hindi first); the saved audio track itself must be English.
+    for (const route of definition.capabilities.download.alternatives) {
+      assert.deepEqual(route.candidate.filterLanguageValues, { original: ['english'] });
+      assert.deepEqual(route.candidate.requiredAudioLanguages, { original: ['eng', 'en'] }, route.id);
+    }
   });
 
   test(`${stem}: combined search, TMDB-keyed details and season-filtered episodes`, async () => {
@@ -120,6 +126,7 @@ for (const [stem, expected] of Object.entries(MODULES)) {
     assert.deepEqual(list.map(row => row[1]), list.map(() => 'English'), 'Hindi/Tamil/Telugu/Kannada rows are never original audio');
     assert.deepEqual(list.map(row => row[0].split(':')[1]).filter(name => ['Elara', 'Aether'].includes(name)), ['Elara', 'Aether']);
     assert.ok(list.every(row => row[2] === 148 * 60));
+    assert.ok(list.every(row => JSON.stringify(row[4]) === '["eng","en"]'), 'every accepted film row carries the English audio requirement');
     const wrong = provider(stem, { movie: { meta: { id: 'tmdb:4243', type: 'movie', name: 'Other', runtime: '2h' } } });
     assert.deepEqual(await accepted(wrong.api, definition, href), []);
   });
@@ -127,7 +134,7 @@ for (const [stem, expected] of Object.entries(MODULES)) {
   test(`${stem}: episodes use the exact source row and its own runtime`, async () => {
     const { api } = provider(stem);
     const href = `https://www.moviedb.wiki/downloads/tv/77/season/1/episode/${encodeURIComponent('tt0000077:1:2')}/2`;
-    assert.deepEqual(await accepted(api, definition, href), [[`${expected.episode}:Lyra`, 'English', 48 * 60, 'img1.hscow.com']]);
+    assert.deepEqual(await accepted(api, definition, href), [[`${expected.episode}:Lyra`, 'English', 48 * 60, 'img1.hscow.com', ['eng', 'en']]]);
     assert.deepEqual(await accepted(api, definition, 'https://www.moviedb.wiki/downloads/tv/77/season/1/episode/367686/1'), [],
       'a pre-repair provider episode id is not matched by number alone');
   });
