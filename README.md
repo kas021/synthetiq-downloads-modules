@@ -26,11 +26,12 @@ Update the app first: **1.0.159 (160)** includes host17 and the current subtitle
 
 ## 30 November 2026 movie and TV repair (not yet published)
 
-MovieDB 0.1.0-experimental.8 and Alpha Movies 0.1.0-experimental.7 need app **1.0.170 or newer with content host 19**. Older apps skip them and keep their installed definitions, which no longer work. Details: [SOURCE_REPAIR_2026_11_30.md](SOURCE_REPAIR_2026_11_30.md).
+MovieDB 0.1.0-experimental.9 and Alpha Movies 0.1.0-experimental.8 need an app **with content host 19** (catalogue `minAppVersion` 1.0.170; the host 19 build has not shipped yet). Older apps skip them and keep their installed definitions, which no longer work. Details: [SOURCE_REPAIR_2026_11_30.md](SOURCE_REPAIR_2026_11_30.md).
 
 - `www.moviedb.wiki` now shows a bot challenge to every request. Search, details, episodes and the runtime check now use public TMDB-keyed metadata (`tmdb.elfhosted.com`, a public instance of the open-source TMDB addon for Stremio). Downloads does not get past bot checks.
 - Saved title and film references are unchanged; titles are still identified by TMDB ID. Episode references saved before this update cannot be matched; choose the episode again.
 - MovieDB's eight VidLove routes, dead since 13 November, are removed. Both modules now use only Vidrock and accept only rows labelled English for Original audio. Hindi, Tamil, Telugu, Kannada, Korean and unlabelled rows are never used.
+- A row labelled English can still mux several dubs, sometimes with Hindi first. Both Vidrock routes now also require the saved audio track to be English (`requiredAudioLanguages`, ISO 639 `eng`/`en`): Downloads keeps only the English track, and refuses a row whose tracks are labelled with other languages. Apps that cannot check the audio language (currently Android and desktop) refuse these routes instead of saving unknown audio.
 - MovieDB and Alpha Movies are now near-duplicates (same requests). Both IDs are kept because they are installed; they are not two independent sources.
 - Limits: the Vidrock media hosts often fail DNS on some home routers. Synthetiq Movies remains blocked in the UK (HTTP 451). Nothing was tested on a phone.
 
@@ -58,8 +59,8 @@ MovieDB 0.1.0-experimental.7 only changes route order: the provider that answers
 | AniPM | 0.1.0-experimental.5 | 17 |
 | Synthetiq Movies | 1.0.1-experimental.4 | 6 |
 | AnimeAV1 | 0.1.0-experimental.1 | 9 |
-| MovieDB | 0.1.0-experimental.8 | 19 |
-| Alpha Movies | 0.1.0-experimental.7 | 19 |
+| MovieDB | 0.1.0-experimental.9 | 19 |
+| Alpha Movies | 0.1.0-experimental.8 | 19 |
 | Synthetiq Flux | 1.0.0-experimental.7 | 16 |
 | JustAnime | 0.1.0-experimental.3 | 16 |
 | AnimeKai | 0.1.0-experimental.3 | 16 |

@@ -1,6 +1,6 @@
 # Movie and TV source repair — 30 November 2026
 
-MovieDB 0.1.0-experimental.8 and Alpha Movies 0.1.0-experimental.7. Both need **Downloads 1.0.170 or newer with content host 19**. Older apps skip both entries and keep the definitions they already have, which no longer work (see "Why"). Synthetiq Movies is unchanged.
+MovieDB 0.1.0-experimental.9 and Alpha Movies 0.1.0-experimental.8 (1 December: English audio-track requirement added; see "Audio track language"). Both need **Downloads 1.0.170 or newer with content host 19**. Older apps skip both entries and keep the definitions they already have, which no longer work (see "Why"). Synthetiq Movies is unchanged.
 
 All checks ran on one Mac on a UK home network on 30 November 2026, through the app's own resolver and download harness (`native/tools/complete-download-qa.ts`). This is workstation evidence. Nothing was run on a phone. This note contains no credentials, signed media links or personal data.
 
@@ -54,7 +54,7 @@ Both modules (same changes; MovieDB and Alpha Movies are now near-duplicates, se
   - Nova (segments wrapped in PNG images) and Astra (PNG segments on a TikTok CDN) stay rejected. Their hosts are not declared, so their rows are skipped.
   - Atlas has moved to `cdn2.ngcloud.app`, which returned HTTP 502 for every title tried. That host is not declared, so Atlas is not used. If it recovers, a data update adding that exact origin will bring it back.
   - The older Vidrock hosts already declared (`cdn2.slowcloud.live` and others) are kept but are no longer returned.
-- Versions: MovieDB 0.1.0-experimental.7 → .8, Alpha Movies .6 → .7; `minHostVersion` 18 → 19; catalogue `minAppVersion` 1.0.162 → 1.0.170.
+- Versions: MovieDB 0.1.0-experimental.7 → .8 → .9, Alpha Movies .6 → .7 → .8 (the second step on 1 December adds `requiredAudioLanguages`); `minHostVersion` 18 → 19; catalogue `minAppVersion` 1.0.162 → 1.0.170.
 
 The identity checks are unchanged in strength. Title, kind, year, season, episode, audio-language and media checks are the same or stricter. The duration check still compares the media with the title's (or the episode's) own runtime within the app's existing tolerance. If the runtime is missing or unreadable, the route fails; the check is never skipped.
 
@@ -136,7 +136,17 @@ TMDB dates Casablanca 1943 (its general release). With the year 1942 the check f
   - Some put English last behind Hindi: Deadpool & Wolverine has Hindi, Tamil, Telugu, English, and the same stream sits behind its rows labelled English, Hindi, Tamil and Telugu. Game of Thrones S1E1 has Hindi, Kannada, Telugu, Tamil, English.
   - Some rows tag their only track `und` (Inception Elara/Aether).
 
-  The definition now refuses rows labelled anything other than English. That stops a Hindi- or Tamil-labelled row being saved as English or as Original audio. But no data definition can see the tracks inside a segment, so it cannot guarantee that English is the first or default track. The Mac packager keeps every audio track, so the English track is present but may not play by default (Deadpool & Wolverine below). Fixing this needs an app feature that picks or checks the muxed audio track by language after transfer, in the Mac packager and in the native iOS and Android paths. It is not part of this repair. Spoken language was not verified by listening; the evidence is container language tags and non-silent levels on every track.
+  The definition now refuses rows labelled anything other than English. That stops a Hindi- or Tamil-labelled row being saved as English or as Original audio. On 30 November no data definition could see the tracks inside a segment, so English could be present but not first (Deadpool & Wolverine below). Spoken language was not verified by listening; the evidence is container language tags and non-silent levels on every track.
+
+## Audio track language (1 December 2026)
+
+MovieDB 0.1.0-experimental.9 and Alpha Movies 0.1.0-experimental.8 add `requiredAudioLanguages: { "original": ["eng", "en"] }` to both Vidrock routes, a content host 19 app feature (app commits `227c771`, `79b97cd`). Downloads reads each audio stream's ISO 639 language descriptor and:
+
+- keeps only the stream labelled `eng`/`en` (main audio before an audio-description track);
+- keeps a single stream with no language label (or `und`, e.g. Inception Elara/Aether), as before;
+- refuses the row when its tracks are labelled only with other languages, when several tracks have no label, or when the English stream changes between segments, and then tries the next row or source.
+
+Where it applies: the iOS native downloader and the Mac QA packager. Android and desktop cannot check the audio language yet, so they refuse these two routes rather than save unknown audio. Direct-file rows with the requirement are refused everywhere. Mac harness check, 1 December 2026, public resolver: Deadpool & Wolverine through MovieDB 0.1.0-experimental.9 (row Lyra; this stream carried Hindi, Tamil, Telugu, English on 30 November) completed and verified (688,124,865 bytes, 7675.4 s, SHA-256, full decode). The saved file has one audio track, tagged `eng`, and it is not silent. Spoken language was not checked by listening. Alpha Movies and the phone path were not run live.
 - **Not used:** Nova and Astra (PNG-wrapped segments, rejected by design), Atlas (`cdn2.ngcloud.app`, HTTP 502 throughout), Orion and Luna (empty rows on 30 November). Many titles offer only these servers, so they cannot be downloaded through either module, for example The Matrix and The Dark Knight (only Hindi rows besides Nova/Atlas/Astra), Pulp Fiction, Toy Story and The Lord of the Rings: The Fellowship of the Ring (Nova/Atlas/Astra only), and Big Buck Bunny (one non-empty row).
 - **One supplier.** MovieDB and Alpha Movies both depend on `tmdb.elfhosted.com` (a free third-party instance with no service guarantee) and on Vidrock. If either is down, both modules stop.
 - **Old episode references.** Episodes saved or queued before this update carry `www.moviedb.wiki` episode IDs, which the new metadata does not have, so the route fails cleanly; choose the episode again. Title and film references keep working.
@@ -149,7 +159,7 @@ TMDB dates Casablanca 1943 (its general release). With the year 1942 the check f
 
 | Module | Version | sha256 (exact file bytes) |
 |---|---|---|
-| MovieDB (`moviedb-wiki-v1`) | 0.1.0-experimental.8 | `ead2653a64e3646b0b5b570d5b67994a739abbee9b37dd1e60bf68fd2c6c19b7` |
-| Alpha Movies (`alpha-movies`) | 0.1.0-experimental.7 | `0481b167232eb88769f17ae7d4c15938822500dca0f8743c74aa5b673f2699d1` |
+| MovieDB (`moviedb-wiki-v1`) | 0.1.0-experimental.9 | `80fe73612e0b0ea6d41f5cdd8d94fd468f65f3445b8d4daa7fd530841646b23f` |
+| Alpha Movies (`alpha-movies`) | 0.1.0-experimental.8 | `87a4b738bb015d46eb42d3703d1f82dc31a21beedfe97baac4fc84e5292d2237` |
 
 No other definition changed. `tools/test-movie-repair-20261130.mjs` replaces `tools/test-movie-paging.mjs` and `tools/test-moviedb-route-order.mjs`, which tested the old `www.moviedb.wiki` paging and the VidLove route order.

@@ -43,7 +43,7 @@
       "identity": "SP-VID-079-ALPHA-MOVIES",
       "publishedVersion": "0.2.0-beta.3",
       "playerDevelopmentVersion": "0.2.0-beta.3",
-      "downloadsDefinitionVersion": "0.1.0-experimental.7",
+      "downloadsDefinitionVersion": "0.1.0-experimental.8",
       "implementation": "host19-bounded-source-definition",
       "recommended": false,
       "capabilities": {
@@ -239,7 +239,7 @@
         "offlineAcceptance": "workstation-complete-transfers-2026-11-30-public-DNS-only;system-resolver-failed-DNS;native-unverified"
       },
       "publishedVersion": "0.1.0-beta.14",
-      "downloadsDefinitionVersion": "0.1.0-experimental.8",
+      "downloadsDefinitionVersion": "0.1.0-experimental.9",
       "minimumContentHostVersion": 19,
       "recommended": false,
       "technicalGap": "2026-10-17: Retain MovieDB routes and add an explicitly labelled Vidrock fallback when upstream returns empty source data. Fallback preserves TMDB title, season, episode and runtime; manual server selection remains pinned.",
