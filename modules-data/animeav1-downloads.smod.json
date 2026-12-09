@@ -2,8 +2,8 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "animeav1-v1",
   "name": "AnimeAV1",
-  "version": "0.1.0-experimental.1",
-  "minHostVersion": 9,
+  "version": "0.1.0-experimental.2",
+  "minHostVersion": 20,
   "moduleFamilyId": "animeav1_v1",
   "moduleIdentity": "SP-VID-060-ANIMEAV1",
   "contentType": "anime",
@@ -17,7 +17,10 @@
     "https://animeav1.com",
     "https://cdn.animeav1.com",
     "https://www.mp4upload.com",
-    "https://a1.mp4upload.com:183"
+    "https://a1.mp4upload.com:183",
+    "https://a2.mp4upload.com:183",
+    "https://a3.mp4upload.com:183",
+    "https://a4.mp4upload.com:183"
   ],
   "references": {
     "title": {
@@ -240,14 +243,20 @@
                 }
               },
               "response": {
-                "format": "htmlScriptCallArgument",
-                "callee": "player.src"
+                "format": "htmlElementAttribute",
+                "selector": "video-player#m4p video",
+                "attribute": "src"
               },
               "extractUrl": {
-                "path": "arguments",
+                "path": "elements",
                 "select": {
                   "valuePath": "src",
-                  "origin": "https://a1.mp4upload.com:183",
+                  "origins": [
+                    "https://a1.mp4upload.com:183",
+                    "https://a2.mp4upload.com:183",
+                    "https://a3.mp4upload.com:183",
+                    "https://a4.mp4upload.com:183"
+                  ],
                   "pathPrefixes": [
                     "/d/"
                   ]
@@ -263,10 +272,6 @@
                 }
               },
               "responseMatches": [
-                {
-                  "path": "arguments.0.type",
-                  "value": "video/mp4"
-                },
                 {
                   "path": "media.directory",
                   "value": "d"
