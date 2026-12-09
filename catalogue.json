@@ -224,10 +224,10 @@
     },
     {
       "file": "modules-data/animekai-downloads.smod.json",
-      "version": "0.1.0-experimental.3",
+      "version": "0.1.0-experimental.4",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "e415269d805f032fe47e9cfba95a6ce65bd3c3ad69706d6fb0fc104095f38d2b",
+      "sha256": "66291933355696620d37019f6e1d8cbe553ec3d13df61caad6576437dcd4af5c",
       "presentation": {
         "category": "Anime",
         "language": "English",
@@ -235,6 +235,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/animekai.png"
       },
       "changelog": [
+        "0.1.0-experimental.4: MegaPlay's decrypted stream rows now point at fetch1.nexabloom.top, which was not declared, so every SUB and DUB candidate was refused as an undeclared media origin. That one exact host is now declared (no wildcard), as in JustAnime experimental.4. The getSources enc payload still decrypts with the unchanged client-side AES-CBC key/IV (URL-safe Base64, a {file} object). Identity, runtime and caption checks are unchanged. Host 16 unchanged. See SOURCE_REPAIR_2026_12_09.md.",
         "0.1.0-experimental.3: Prefer the current MegaPlay descriptor endpoint, bind the requested audio explicitly and retain the legacy endpoint. Accept bounded plaintext source rows while preserving captions, exact episode and module identities. Candidate; full acceptance recorded separately.",
         "Experimental.2: bounded long-series HTML rows, verified caption CDN and English presentation group; full E1101 SUB checked. Requires Downloads 1.0.147 / Host 16. See SOURCE_REPAIR_2026_11_05.md.",
         "0.1.0-experimental.1: First Downloads port of AnimeKai. Search, details, episodes and SUB/DUB resolve verified live on Frieren, Jujutsu Kaisen and Solo Leveling. One Piece is not listable (over 1,000 episodes). Streams use the MegaPlay embed. Experimental pending physical acceptance."
