@@ -1,5 +1,7 @@
 // Run with the Downloads app's tsx: DOWNLOADS_APP_ROOT=/path/to/app npx tsx --test /path/to/this-file.mjs
 // Fixture shapes mirror the AniKage/MegaPlay responses observed on 2026-11-13 (synthetic IDs and hosts only).
+// 2026-12-11: AniKage now lists MegaPlay embeds under /videojs/stream/s-2/<id>/<audio> (was /stream/s-2/...);
+// mode.legacyEmbedPath serves the old shape, which the repaired definitions no longer accept.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -48,14 +50,14 @@ function fixture(mode = {}) {
         sources: mode.kotoSources === false ? [] : [{ url: `TOKEN-${lang}`, quality: 'HD-1', label: 'HD-1', isM3U8: true }],
         subtitles: [{ file: `CAP-${lang}`, label: 'English', kind: 'captions', default: true }, { file: 'THUMBS', kind: 'thumbnails' }],
         intro: { start: 1, end: 90 },
-        embedOptions: embedAudio === null ? [] : [{ key: 'koto', label: 'E-Koto', url: `https://megaplay.buzz/stream/s-2/77/${embedAudio}?s=tcdn` }],
+        embedOptions: embedAudio === null ? [] : [{ key: 'koto', label: 'E-Koto', url: `https://megaplay.buzz${mode.legacyEmbedPath ? '' : '/videojs'}/stream/s-2/77/${embedAudio}` }],
       };
       // Contract drift: a renamed field or a wrongly typed list.
       if (mode.rename) { body[mode.rename.to] = body[mode.rename.from]; delete body[mode.rename.from]; }
       if (mode.sourcesObject) body.sources = { url: `TOKEN-${lang}` };
       return json(request.url, body);
     }
-    if (url.origin === 'https://megaplay.buzz' && url.pathname.startsWith('/stream/s-2/77/'))
+    if (url.origin === 'https://megaplay.buzz' && url.pathname.startsWith('/videojs/stream/s-2/77/'))
       return { ok: true, status: 200, headers: {}, body: `<div class="fix-area" id="megaplay-player" data-id="${url.pathname.endsWith('/dub') ? 5552 : 5551}" data-realid="77"></div>`, finalUrl: request.url };
     if (url.origin === 'https://megaplay.buzz' && url.pathname === '/stream/getSourcesNew') {
       const spec = anime.capabilities.download.alternatives.find(route => route.id === 'anikage-megaplay-2').steps.at(-1).response;
@@ -130,6 +132,26 @@ for (const [name, definition, href] of [
     assert.equal(sourcesCall.searchParams.get('type'), 'dub');
   });
 }
+
+test('both definitions read the 2026-12-11 /videojs/stream/ embed path (exact origin, shifted segments)', () => {
+  for (const definition of [anime, flux])
+    for (const route of definition.capabilities.download.alternatives)
+      for (const step of route.steps) {
+        if (!step.extractUrl) continue;
+        assert.equal(step.extractUrl.select.origin, 'https://megaplay.buzz', route.id);
+        assert.deepEqual(step.extractUrl.select.pathPrefixes, ['/videojs/stream/'], route.id);
+        assert.deepEqual(step.extractUrl.fields, { server: { pathSegment: 2 }, realId: { pathSegment: 3 }, audio: { pathSegment: 4 } }, route.id);
+      }
+});
+
+for (const [name, definition, href] of [
+  ['Anime', anime, 'anicrowd:101:2'],
+  ['Flux', flux, 'flux:101:2'],
+]) test(`${name} DUB refuses the retired /stream/ embed path instead of guessing its audio`, async () => {
+  const f = fixture({ legacyEmbedPath: true });
+  await assert.rejects(f.api.download(definition, href, 'dub'));
+  assert.equal(f.calls.some(url => url.pathname === '/stream/getSourcesNew'), false);
+});
 
 test('Anime SUB keeps the exact Koto SUB route', async () => {
   const f = fixture();

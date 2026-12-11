@@ -24,6 +24,10 @@ Anime/Flux remove dead routes and compare media duration with the episode's stat
 
 Update the app first: **1.0.159 (160)** includes host17 and the current subtitle-less SUB handling. Module definitions alone cannot supply missing host features. Host floors remain per-entry; AniPM requires host17/app1.0.158 or newer.
 
+## 11 December 2026 Anime/Flux DUB path (not yet published)
+
+Synthetiq Anime 1.3.17 and Flux 1.0.0-experimental.8 read MegaPlay's moved `/videojs/stream/` embed path for English DUB (same exact origin, same audio check, host 16). Details: [SOURCE_REPAIR_2026_12_11.md](SOURCE_REPAIR_2026_12_11.md).
+
 ## 30 November 2026 movie and TV repair (not yet published)
 
 MovieDB 0.1.0-experimental.9 and Alpha Movies 0.1.0-experimental.8 need an app **with content host 19** (catalogue `minAppVersion` 1.0.170; the host 19 build has not shipped yet). Older apps skip them and keep their installed definitions, which no longer work. Details: [SOURCE_REPAIR_2026_11_30.md](SOURCE_REPAIR_2026_11_30.md).

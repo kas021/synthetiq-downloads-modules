@@ -7,10 +7,10 @@
   "modules": [
     {
       "file": "modules-data/synthetiq-anime.smod.json",
-      "version": "1.3.16",
+      "version": "1.3.17",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "a4e3cd1d38cd4a1daf0bf4efcc1e076527c2f1c31619c8f311b2244d268e404f",
+      "sha256": "52aa930d74581b1fda55701c58053400a58407ef6c895f7a2b22d9252d40efaf",
       "presentation": {
         "category": "Anime",
         "purpose": "Synthetiq Anime downloads (experimental)",
@@ -23,6 +23,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/synthetiq-anime.png"
       },
       "changelog": [
+        "1.3.17: MegaPlay embed links listed by AniKage moved from /stream/s-2/<id>/<audio> to /videojs/stream/s-2/<id>/<audio>; the DUB route and the MegaPlay fallback read the new path (same exact origin megaplay.buzz, same audio check). Host 16 unchanged. See SOURCE_REPAIR_2026_12_11.md.",
         "1.3.16: Removes routes to a provider that no longer answers (the cause of 12-second waits before fallback) and two routes that can no longer match; episode length is checked against the episode's own stated runtime. Host 16 unchanged. See SOURCE_REPAIR_2026_11_14.md.",
         "1.3.15: English DUB restored through an explicitly DUB route (the provider no longer echoes slug/number/subType); removed providers that no longer exist; dead routes run last. Host 16 unchanged. See SOURCE_REPAIR_2026_11_13.md.",
         "1.3.14: verified canonical title and numbered episode before the current Koto SUB request; bounded relative video/caption URLs and duration check. Requires Downloads 1.0.147 / Host 16. See SOURCE_REPAIR_2026_11_05.md.",
@@ -175,10 +176,10 @@
     },
     {
       "file": "modules-data/synthetiq-flux.smod.json",
-      "version": "1.0.0-experimental.7",
+      "version": "1.0.0-experimental.8",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "779b2744bcc1246fb64274c5956ef335b5e3a60b47ddc9c6ce1d915e28bec120",
+      "sha256": "3c03a22d3fdd9414a25581a10722d51433dc51bf49c9f194389d64feff5c4e62",
       "presentation": {
         "category": "Anime",
         "purpose": "Synthetiq Flux downloads (experimental)",
@@ -191,6 +192,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/synthetiq-flux.png"
       },
       "changelog": [
+        "1.0.0-experimental.8: same MegaPlay embed path move as Synthetiq Anime 1.3.17 (Koto DUB and the MegaPlay fallback). Host 16 unchanged. See SOURCE_REPAIR_2026_12_11.md.",
         "1.0.0-experimental.7: Removes routes to a provider that no longer answers and a route that can no longer match; episode length is checked against the episode's own stated runtime. Host 16 unchanged.",
         "1.0.0-experimental.6: English DUB rescue routes added after the SUB route; removed providers that no longer exist. Host 16 unchanged. See SOURCE_REPAIR_2026_11_13.md.",
         "Experimental.5: current exact-episode Koto SUB route and compatible English-group DUB fallback; no unverified DUB substitution. Requires Downloads 1.0.147 / Host 16. See SOURCE_REPAIR_2026_11_05.md.",

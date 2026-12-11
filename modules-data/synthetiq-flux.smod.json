@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "synthetiq-flux-v1",
   "name": "Synthetiq Flux",
-  "version": "1.0.0-experimental.7",
+  "version": "1.0.0-experimental.8",
   "minHostVersion": 16,
   "moduleFamilyId": "synthetiq_flux_v1",
   "moduleIdentity": "SP-VID-077-SYNTHETIQ-FLUX",
@@ -1313,19 +1313,19 @@
                   "valuePath": "url",
                   "origin": "https://megaplay.buzz",
                   "pathPrefixes": [
-                    "/stream/"
+                    "/videojs/stream/"
                   ]
                 },
                 "resultField": "selectedEmbed",
                 "fields": {
                   "server": {
-                    "pathSegment": 1
-                  },
-                  "realId": {
                     "pathSegment": 2
                   },
-                  "audio": {
+                  "realId": {
                     "pathSegment": 3
+                  },
+                  "audio": {
+                    "pathSegment": 4
                   }
                 }
               },
@@ -1567,19 +1567,19 @@
                   "valuePath": "url",
                   "origin": "https://megaplay.buzz",
                   "pathPrefixes": [
-                    "/stream/"
+                    "/videojs/stream/"
                   ]
                 },
                 "resultField": "selectedEmbed",
                 "fields": {
                   "server": {
-                    "pathSegment": 1
-                  },
-                  "realId": {
                     "pathSegment": 2
                   },
-                  "audio": {
+                  "realId": {
                     "pathSegment": 3
+                  },
+                  "audio": {
+                    "pathSegment": 4
                   }
                 }
               },
