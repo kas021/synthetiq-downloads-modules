@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "justanime-v1",
   "name": "JustAnime",
-  "version": "0.1.0-experimental.4",
+  "version": "0.1.0-experimental.5",
   "minHostVersion": 16,
   "moduleFamilyId": "justanime_v1",
   "moduleIdentity": "SP-VID-091-JUSTANIME",
@@ -27,7 +27,9 @@
     "https://s4.anilist.co",
     "https://image.tmdb.org",
     "https://*.eclipseharbor.world",
-    "https://*.mysubsplay.com"
+    "https://*.mysubsplay.com",
+    "https://animex.one",
+    "https://*.megavid.se"
   ],
   "references": {
     "title": {
@@ -384,6 +386,89 @@
           "headers": {
             "Accept": "*/*",
             "Referer": "https://megaplay.buzz/"
+          }
+        },
+        {
+          "id": "justanime-onyx",
+          "label": "JustAnime Onyx HLS (experimental, burned-in subtitles)",
+          "variants": [
+            "sub",
+            "dub"
+          ],
+          "steps": [
+            {
+              "request": {
+                "origin": "https://core.justanime.to",
+                "pathTemplate": {
+                  "template": "/api/watch/{{id}}/episode/{{episode}}/onyx",
+                  "values": {
+                    "id": {
+                      "parameter": "sourceId"
+                    },
+                    "episode": {
+                      "parameter": "episodeNumber"
+                    }
+                  }
+                },
+                "method": "GET",
+                "headers": {
+                  "Accept": "application/json, text/plain, */*",
+                  "Referer": "https://justanime.to/",
+                  "Origin": "https://justanime.to"
+                }
+              },
+              "response": {
+                "format": "json"
+              }
+            }
+          ],
+          "candidateSources": [
+            {
+              "shape": "array",
+              "path": "sub.sources",
+              "variant": "sub",
+              "candidate": {
+                "id": {
+                  "value": "justanime-onyx-sub"
+                },
+                "label": {
+                  "value": "JustAnime Onyx SUB"
+                },
+                "url": {
+                  "kind": "field",
+                  "paths": "url"
+                },
+                "kind": {
+                  "value": "hls"
+                },
+                "quality": "quality"
+              }
+            },
+            {
+              "shape": "array",
+              "path": "dub.sources",
+              "variant": "dub",
+              "candidate": {
+                "id": {
+                  "value": "justanime-onyx-dub"
+                },
+                "label": {
+                  "value": "JustAnime Onyx DUB"
+                },
+                "url": {
+                  "kind": "field",
+                  "paths": "url"
+                },
+                "kind": {
+                  "value": "hls"
+                },
+                "quality": "quality"
+              }
+            }
+          ],
+          "headers": {
+            "Accept": "*/*",
+            "Referer": "https://animex.one/"
           }
         }
       ]

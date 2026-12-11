@@ -17,7 +17,7 @@ const catalogue = JSON.parse(readFileSync(new URL('../catalogue.json', import.me
 const entry = catalogue.modules.find(m => m.file === 'modules-data/justanime-downloads.smod.json');
 
 test('definition, version and catalogue hash agree', () => {
-  assert.equal(definition.version, '0.1.0-experimental.4');
+  assert.equal(definition.version, '0.1.0-experimental.5');
   assert.equal(entry.version, definition.version);
   assert.equal(entry.sha256, createHash('sha256').update(text).digest('hex'));
   assert.equal(definition.minHostVersion, 16);

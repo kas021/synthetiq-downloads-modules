@@ -24,6 +24,10 @@ Anime/Flux remove dead routes and compare media duration with the episode's stat
 
 Update the app first: **1.0.159 (160)** includes host17 and the current subtitle-less SUB handling. Module definitions alone cannot supply missing host features. Host floors remain per-entry; AniPM requires host17/app1.0.158 or newer.
 
+## 11 December 2026 health run and JustAnime second supplier (not yet published)
+
+A full module-health run passed Synthetiq Anime, Flux, JustAnime, AnimeKai, KickAssAnime, MovieDB and Alpha Movies (the last two on public DNS). AniPM (Cloudflare challenge), Synthetiq Movies (HTTP 451) and AnimeAV1 (media only on port 183) remain blocked. JustAnime 0.1.0-experimental.5 adds the provider's own Onyx server after MegaPlay, so JustAnime no longer depends on MegaPlay alone (host 16). Details: [SOURCE_HEALTH_2026_12_11.md](SOURCE_HEALTH_2026_12_11.md).
+
 ## 11 December 2026 Anime/Flux DUB path (not yet published)
 
 Synthetiq Anime 1.3.17 and Flux 1.0.0-experimental.8 read MegaPlay's moved `/videojs/stream/` embed path for English DUB (same exact origin, same audio check, host 16). Details: [SOURCE_REPAIR_2026_12_11.md](SOURCE_REPAIR_2026_12_11.md).

@@ -207,10 +207,10 @@
     },
     {
       "file": "modules-data/justanime-downloads.smod.json",
-      "version": "0.1.0-experimental.4",
+      "version": "0.1.0-experimental.5",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "7ae0fd33e1a5ad88c44645c1c60195a03505e1e55ede60ac8968b81d050db0f5",
+      "sha256": "bed04442982f01f82641eba0928b882138b2cf8159296c14303775b22de76997",
       "presentation": {
         "category": "Anime",
         "language": "English",
@@ -218,6 +218,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/justanime.png"
       },
       "changelog": [
+        "0.1.0-experimental.5: Adds the provider's own Onyx server as a second route after MegaPlay, so SUB and DUB no longer depend on MegaPlay alone. Onyx is a different supplier (burned-in English subtitles on SUB, no subtitle sidecars; media on *.megavid.se through the provider's core.justanime.to playlist proxy, with the provider's stated Referer https://animex.one/). Onyx SUB has no caption file, so the app uses it only as a last-resort captionless route. MegaPlay stays first; identity, runtime and caption checks are unchanged. Host 16 unchanged. See SOURCE_HEALTH_2026_12_11.md.",
         "0.1.0-experimental.4: The provider's MegaPlay stream rows now come from fetch1.nexabloom.top, which was not declared, so every SUB and DUB route was refused as an undeclared media origin. That one exact host is now declared (no wildcard). Identity, runtime and caption checks are unchanged. Host 16 unchanged. See SOURCE_RELIABILITY_2026_12_08.md.",
         "0.1.0-experimental.3: Search rows carry the provider's AniList ID and details its stated MAL ID; full search is primary so exact titles are not dropped.",
         "Experimental.2: real page-number lookup, observed caption CDN policy, English presentation group and sidecars for SUB/DUB. Requires Downloads 1.0.147 / Host 16. See SOURCE_REPAIR_2026_11_05.md.",
