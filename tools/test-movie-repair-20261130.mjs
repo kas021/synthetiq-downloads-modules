@@ -91,8 +91,8 @@ for (const [stem, expected] of Object.entries(MODULES)) {
     assert.ok(!JSON.stringify(definition.capabilities).includes('"origin":"https://www.moviedb.wiki","pathTemplate"'));
     assert.ok(!/"path":"\/home|\/home\/season/.test(JSON.stringify(definition.capabilities)));
     const entry = JSON.parse(text('catalogue.json')).modules.find(module => module.file === `modules-data/${stem}.smod.json`);
-    assert.equal(entry.sha256, createHash('sha256').update(readFileSync(new URL(`../modules-data/${stem}.smod.json`, import.meta.url))).digest('hex'));
-    assert.deepEqual([entry.version, entry.minHostVersion, entry.minAppVersion], [expected.version, 19, '1.0.170']);
+    // Owner decision 2026-12-11: movie modules are withdrawn from the catalogue (anime only); the definition file is kept.
+    assert.equal(entry, undefined, 'movie modules are no longer listed in the catalogue');
     const lowered = JSON.parse(text(`modules-data/${stem}.smod.json`)); lowered.minHostVersion = 18;
     assert.throws(() => parseContentModuleDefinition(JSON.stringify(lowered)), /requires minHostVersion 19 or later/);
     // Rows labelled English can mux several dubs (Hindi first); the saved audio track itself must be English.

@@ -90,67 +90,6 @@
       ]
     },
     {
-      "file": "modules-data/moviedb-downloads.smod.json",
-      "presentation": {
-        "category": "Movies & TV",
-        "purpose": "MovieDB downloads (experimental)",
-        "language": "Original audio",
-        "languages": [
-          "original"
-        ],
-        "recommended": false,
-        "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/moviedb.png"
-      },
-      "version": "0.1.0-experimental.9",
-      "minHostVersion": 19,
-      "minAppVersion": "1.0.170",
-      "sha256": "80fe73612e0b0ea6d41f5cdd8d94fd468f65f3445b8d4daa7fd530841646b23f",
-      "changelog": [
-        "0.1.0-experimental.9: Vidrock rows labelled English can carry several dubs in one stream (Hindi first, English last). Both Vidrock routes now require English audio (eng/en) for Original audio: Downloads keeps only the English audio track and refuses a row whose tracks are labelled with other languages, then tries the next row. Hosts that cannot check the audio language refuse these routes instead of saving unknown audio. Requires host 19. Same change as Alpha Movies 0.1.0-experimental.8.",
-        "0.1.0-experimental.8: www.moviedb.wiki now answers every request with a bot challenge, so search, details, episodes and the runtime check use public TMDB-keyed metadata (tmdb.elfhosted.com) instead; titles keep the same TMDB identity and saved title references. The eight VidLove routes (no DNS since 13 November) and their media origins are removed. Vidrock accepts only rows labelled English for Original audio; Hindi, Tamil, Telugu, Kannada and Korean rows are never used. Adds the four exact Vidrock media hosts. Same Vidrock routes as Alpha Movies. Requires Downloads 1.0.170 / Host 19. See SOURCE_REPAIR_2026_11_30.md.",
-        "0.1.0-experimental.7: The Vidrock routes are tried first. The VidLove routes stay, with the same IDs, and run afterwards: their host name has not resolved since 13 November 2026. Identity, runtime and origin checks unchanged. Host 18 unchanged. See SOURCE_SWEEP_2026_11_15.md.",
-        "0.1.0-experimental.6: Browse and search continue past the first page; the end is read from the provider's own next-page control. Requires Downloads 1.0.162 / Host 18. Media routes unchanged.",
-        "0.1.0-experimental.5: Declares three current media origins for the TV fallback route. Films remain unavailable (see Alpha Movies).",
-        "Retain MovieDB routes and add an explicitly labelled Vidrock fallback when upstream returns empty source data.",
-        "Fallback preserves TMDB title, season, episode and runtime; manual server selection remains pinned.",
-        "0.1.0-experimental.3: Maps beta.14 IPCloud source.url HLS separately from MovieBox direct-file qualities, keeps exact movie/TV identity and only observed CDN origins. TV/movie resolver inspections passed; full transfer, caption cues and native offline playback remain unverified. Experimental/non-recommended.",
-        "0.1.0-experimental.2: Host 12 adds explicit TMDB presentation identity for optional title details, recommendations and episode stills. Search and downloads continue without a TMDB token.",
-        "0.1.0-experimental.1: Host 11 bounded MovieDB catalogue and VidLove movie/TV routes with exact TMDB title/type/season/episode preflight, original audio, finite media-type mapping, module-declared exact response media origins and bounded caption inventory. Playlist and caption hosts also require exact or strict DNS suffix entries.",
-        "Expected duration comes from exact source metadata and must be verified independently against completed native media. No fallback to another source family.",
-        "2026-10-08 The Mentalist S1E1 auto 480p full transfer FAILED content acceptance: HTTP 200 supplied only 31,577 bytes / 20 seconds / 1280x720 H.264 / no audio. Keep experimental and non-recommended. VidZen upstream fallback returned HTTP 401 and is not included."
-      ]
-    },
-    {
-      "file": "modules-data/alpha-movies-downloads.smod.json",
-      "presentation": {
-        "category": "Movies & TV",
-        "purpose": "Alpha Movies downloads (experimental)",
-        "language": "Original audio",
-        "languages": [
-          "original"
-        ],
-        "recommended": false,
-        "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/alpha-movies.png"
-      },
-      "version": "0.1.0-experimental.8",
-      "minHostVersion": 19,
-      "minAppVersion": "1.0.170",
-      "sha256": "87a4b738bb015d46eb42d3703d1f82dc31a21beedfe97baac4fc84e5292d2237",
-      "changelog": [
-        "0.1.0-experimental.8: Vidrock rows labelled English can carry several dubs in one stream (Hindi first, English last). Both Vidrock routes now require English audio (eng/en) for Original audio: Downloads keeps only the English audio track and refuses a row whose tracks are labelled with other languages, then tries the next row. Hosts that cannot check the audio language refuse these routes instead of saving unknown audio. Requires host 19. Same change as MovieDB 0.1.0-experimental.9.",
-        "0.1.0-experimental.7: www.moviedb.wiki now answers every request with a bot challenge, so search, details, episodes and the runtime check use public TMDB-keyed metadata (tmdb.elfhosted.com) instead; titles keep the same TMDB identity and saved title references. Vidrock accepts only rows labelled English for Original audio; other languages are never used. Adds the four exact Vidrock media hosts. Same Vidrock routes as MovieDB. Requires Downloads 1.0.170 / Host 19. See SOURCE_REPAIR_2026_11_30.md.",
-        "0.1.0-experimental.6: Browse and search continue past the first page; the end is read from the provider's own next-page control. Requires Downloads 1.0.162 / Host 18. Media routes unchanged.",
-        "0.1.0-experimental.5: Declares three current media origins so TV episodes resolve again. Films remain unavailable: the provider serves them only as image-wrapped segments, which Downloads rejects.",
-        "Declare only the two observed Luna/Orion CDN origins; keep advertised quality and exact TMDB identity checks.",
-        "Experimental: complete transfer and native playback evidence are recorded separately.",
-        "0.1.0-experimental.3: Adds only observed Vidrock Orion carbonphantom.live CDN origin for exact TMDB TV 5920 season 2 episode 1. Keeps Host 12, explicit TMDB metadata and Alpha-only media identity. Experimental/non-recommended; native acceptance remains unverified.",
-        "0.1.0-experimental.2: Host 12 adds explicit TMDB presentation identity for optional title details, recommendations and episode stills. Search and downloads continue without a TMDB token.",
-        "0.1.0-experimental.1: Host 11 Alpha Vidrock-only media resolver with bounded AES-GCM decoding and response CDN origins restricted to module-declared exact origins. Playlist hosts require exact or strict DNS suffix entries. Preserves SP-VID-079-ALPHA-MOVIES and alpha_movies_v1.",
-        "Metadata deliberately uses the shared www.moviedb.wiki TMDB-ID catalogue. Exact media type/title/season/source episode/episode number and runtime are preflighted. No silent media fallback to MovieDB.",
-        "2026-10-08 Inception and The Mentalist S1E1 live clear-HLS inspections passed. Full TV workstation transfer evidence is recorded in SOURCE_BATCH_2026_10_08.md; physical phone/offline acceptance and spoken-language identity remain unverified. Captions are not mapped for this Vidrock route."
-      ]
-    },
-    {
       "file": "modules-data/synthetiq-flux.smod.json",
       "version": "1.0.0-experimental.8",
       "minHostVersion": 16,
