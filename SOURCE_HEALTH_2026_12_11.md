@@ -74,3 +74,63 @@ morning run's 30-minute stalls coincided with the Mac sleeping. No faster
 legitimate source was found that a definition change could select: MegaPlay
 and Vidrock expose a single rendition; KickAssAnime's speed is dominated by
 small segments and the separate audio playlist (one request per 5 s of audio).
+
+## AnimeAV1 0.1.0-experimental.3: content host 21 (not published)
+
+The definition is experimental.2 (MP4Upload `<video src>` on the four exact
+origins `https://a1`–`a4.mp4upload.com:183`, `/d/<token>/video.mp4` shape,
+unchanged title/episode checks) with `minHostVersion` 21. Content host 21 is
+the app change that admits an explicit HTTPS port for media only when the
+definition declares that exact origin, port included; host-suffix patterns
+never admit a port and playlists never add a host on one. Apps with host 20
+or older keep their installed AnimeAV1 and are asked to update the app.
+
+Evidence (app working tree with host 21, app 1.0.174, system resolver):
+- Quick pass, Mob Psycho 100 E1 SUB, MP4 first bytes checked
+  (`candidates/2026-12-11/quick-162440`).
+- Full pass: 232,300,559 bytes over 28 ranged requests to
+  `a?.mp4upload.com:183`, size + SHA-256 + MP4 + ffprobe, 1451.96 s, 1920x1080
+  AV1 with AAC audio tagged Japanese (captions are burnt in; none selectable),
+  full FFmpeg decode, audible, seeks at start/middle/end
+  (`candidates/2026-12-11/full-162450`). The harness downloads direct files
+  itself (QA code), so this does not prove the phone file downloaders.
+- Fixture: `tools/test-animeav1-host21-20261211.mjs` (4 tests).
+
+Standard-port alternatives checked on 11 December (Player used UPNShare and
+Voe in September), none usable by a data-only definition from this Mac:
+- "HLS" (`player.zilla-networks.com`): the playlist is a plain template
+  (`/m3u8/<embed id>`, fMP4, 1452 s), but every init/media segment answers a
+  Cloudflare "Attention Required" block page (HTTP 403) to curl and Node. Not
+  bypassed; a route here would need an on-device check first.
+- UPNShare (`animeav1.uns.bio`): now forwards through `/api/public/resolve` to
+  `turboembed.com`, whose player derives AES keys in obfuscated script and
+  encrypts its own requests. Needs script execution.
+- Byse (`byselapuix.com`): the video API answers AES-256-GCM with a key built
+  from 30 parts by obfuscated player code. Needs script or a new host decoder.
+- Voe: the episode's file answered 404.
+- Mega and 1Fichier (download page only): not media routes.
+MP4Upload on its declared port is therefore the only route verified here.
+
+## Synthetiq Movies: no longer listed (not published)
+
+Still HTTP 451 in the UK. Owner decision: the catalogue entry is removed; the
+definition file stays in `modules-data/`. The app's update model reports an
+installed module whose catalogue entry is gone as `removedFromCatalogue`: it
+stays installed and enabled with its downloads, the Updates screen lists it as
+"No longer listed in its catalogue. Kept as installed.", its own update check
+says it is no longer listed, and new installs no longer receive it.
+
+## AniPM (no definition change)
+
+- The harness's HTTP client gets a Cloudflare challenge (HTTP 403) on ani.pm's
+  own API at the first request (`/api/anime/search`). Node's built-in fetch was
+  answered 200 at the same time, so the block depends on the client; nothing
+  was changed to look like another client.
+- With that client, for diagnosis only: `playback-bootstrap?backup=1` reports
+  `backupEmbed: {available: false, reason: "unavailable"}` for Mob Psycho 100,
+  Death Note and Frieren E1, SUB and DUB: the provider has withdrawn its
+  MegaPlay backup, so it is not a bad test pick. `settlar/session` answers 200
+  but `embed.settlar.io/api/embed/session` answers a Cloudflare block (403).
+- The definition already tries settlar first and the MegaPlay backup second,
+  and the harness classifies the block as `bot-challenge`. Whether the settlar
+  route works from the iPhone's network stack needs an on-device check.

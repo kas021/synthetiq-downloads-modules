@@ -24,6 +24,12 @@ Anime/Flux remove dead routes and compare media duration with the episode's stat
 
 Update the app first: **1.0.159 (160)** includes host17 and the current subtitle-less SUB handling. Module definitions alone cannot supply missing host features. Host floors remain per-entry; AniPM requires host17/app1.0.158 or newer.
 
+## 11 December 2026 AnimeAV1 experimental.3 and Synthetiq Movies withdrawn (not yet published)
+
+- AnimeAV1 0.1.0-experimental.3 needs an app **with content host 21** (catalogue `minHostVersion` 21). MP4Upload serves its files only on port 183; host 21 downloads from an explicit HTTPS port only when the definition declares that exact origin, port included (here `a1`–`a4.mp4upload.com:183`). Older apps keep the AnimeAV1 they have installed and are asked to update the app.
+- Synthetiq Movies is no longer listed in the catalogue: it is blocked in the UK (HTTP 451), which is not circumvented. Its definition file stays in `modules-data/`; anyone who has it installed keeps it and their downloads, and the app shows it as "No longer listed in its catalogue. Kept as installed."
+- Details: [SOURCE_HEALTH_2026_12_11.md](SOURCE_HEALTH_2026_12_11.md).
+
 ## 11 December 2026 health run and JustAnime second supplier (not yet published)
 
 A full module-health run passed Synthetiq Anime, Flux, JustAnime, AnimeKai, KickAssAnime, MovieDB and Alpha Movies (the last two on public DNS). AniPM (Cloudflare challenge), Synthetiq Movies (HTTP 451) and AnimeAV1 (media only on port 183) remain blocked. JustAnime 0.1.0-experimental.5 adds the provider's own Onyx server after MegaPlay, so JustAnime no longer depends on MegaPlay alone (host 16). Details: [SOURCE_HEALTH_2026_12_11.md](SOURCE_HEALTH_2026_12_11.md).

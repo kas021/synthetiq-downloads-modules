@@ -34,6 +34,10 @@
       "repair2026_11_30": {
         "classification": "blocked-in-this-region",
         "evidence": "Still HTTP 451 (legal block) from the UK test network on 30 November 2026. Not circumvented; definition unchanged. Needs a check from a network outside the UK."
+      },
+      "health2026_12_11": {
+        "classification": "withdrawn-from-catalogue",
+        "evidence": "Still HTTP 451 in the UK on 11 December 2026 (not circumvented). Owner decision: the catalogue no longer lists it; the definition file stays in modules-data/ for existing installs, which keep it as installed (the app's Updates screen shows it as no longer listed)."
       }
     },
     {
@@ -154,8 +158,8 @@
       "identity": "SP-VID-060-ANIMEAV1",
       "publishedVersion": "1.3.0-beta.4",
       "playerDevelopmentVersion": "1.3.0-beta.4",
-      "downloadsDefinitionVersion": "0.1.0-experimental.1",
-      "minimumContentHostVersion": 9,
+      "downloadsDefinitionVersion": "0.1.0-experimental.3",
+      "minimumContentHostVersion": 21,
       "implementation": "experimental-host9-sveltekit-mp4upload-sub",
       "recommended": false,
       "capabilities": {
@@ -173,6 +177,10 @@
       "sweep2026_11_15": {
         "classification": "blocked-outside-definition",
         "evidence": "Search, details and episode list answer (HTTP 200). The only mapped server serves media from an explicit-port origin that the app's media-origin policy rejects (inspect: origin). Spanish-subtitled source; skipped for English cross-source matching."
+      },
+      "health2026_12_11": {
+        "classification": "works-on-host-21",
+        "evidence": "MP4Upload renders <video src> on a1-a4.mp4upload.com:183. experimental.3 (= experimental.2 with minHostVersion 21) resolves, and with content host 21 (explicit HTTPS port admitted only for an exact declared origin) the Mac/Node harness passed quick and full on Mob Psycho 100 E1 SUB. See SOURCE_HEALTH_2026_12_11.md. Phones not tested."
       }
     },
     {
