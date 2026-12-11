@@ -57,38 +57,13 @@
         "0.1.0-experimental.3: Requires Host 11 quality inspection and bounded caption cancellation; response media, caption and playlist hosts require module-declared exact origins or strict DNS suffixes. Preserves exact-language muxed MegaPlay routes and source identity. Current Player 0.1.0-beta.4 also prioritizes muxed MegaPlay.",
         "2026-10-08 workstation One Piece E1 requested DUB full transfer: 321/321 segments; 233,048,184 bytes; H.264 1440x1080 + AAC; 1477.976 seconds; 285 English WebVTT cues; full decode exited 0 without errors. SUB and DUB live route inspections passed.",
         "Source 1642 currently identifies One Piece, not Death Note. Spoken language and native phone/offline acceptance remain unverified.",
+        "0.1.0-experimental.3: Requires content host 21, the first app whose media-origin policy downloads from an explicit HTTPS port when the definition declares that exact origin (here a1–a4.mp4upload.com:183; no wildcard, no other port). The definition is otherwise experimental.2. Apps with host 20 or older keep their installed version and are told to update the app. See SOURCE_HEALTH_2026_12_11.md.",
         "0.1.0-experimental.2: Uses Host 10 bounded response-selected captions; fixed module API/media origins and the selected title, episode, and audio identity checks remain in place.",
         "2026-10-07 live Death Note E1 SUB resolver/HLS inspection passed in 487 ms with 312 segments and one mapped caption track. No DUB full transfer, caption-file fetch or physical playback was tested.",
         "Experimental AniPM search, details, numbered episodes and bounded MegaPlay resolution.",
         "Checks returned title, episode and audio identity before following the embed; physical offline acceptance remains pending.",
         "2026-10-02: A paced private workstation SUB transfer passed (271/271 TS segments; 199,625,544 bytes; 1,372.035-second playlist; H.264/AAC).",
         "This is one workstation transfer only; spoken-language semantics, full DUB transfer and native phone/offline acceptance remain unverified."
-      ]
-    },
-    {
-      "file": "modules-data/synthetiq-movies-downloads.smod.json",
-      "version": "1.0.1-experimental.4",
-      "minHostVersion": 6,
-      "minAppVersion": "1.0.75",
-      "sha256": "280eb62bbad7a2bb6993caf1e09be5440fe1813ef95213a02141ecb8643ccd5c",
-      "presentation": {
-        "category": "Movies & TV",
-        "purpose": "Synthetiq Movies downloads (experimental)",
-        "language": "Original audio / Italian dub",
-        "languages": [
-          "sub",
-          "dub"
-        ],
-        "recommended": false,
-        "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/synthetiq-movies.png"
-      },
-      "changelog": [
-        "1.0.1-experimental.4: High-resolution backdrops (1600x900) for heroes and title pages; posters stay on cards.",
-        "1.0.1-experimental.3: Posters and backdrops from the source CDN; Trending, Top 10 and Recently added home rows; VixCloud moved to vixcloud.cc; release year and type for identity checks. Downloads still need AES-128 HLS support in the app.",
-        "1.0.1-experimental.1: Current .fun provider routes with preserved .vip saved references. Offline transfer remains blocked by separate audio and encryption.",
-        "1.0.0-experimental.1: Bounded data-only download definition; requires content host 6.",
-        "Canonical source paths and requests use streamingunity.fun; .vip remains only for legacy saved movie/episode reference aliases. Module IDs and identity are preserved.",
-        "Live Vix master and media-playlist requests returned HTTP 200, but external audio groups and AES-128-encrypted media segments are unsupported by the current download pipeline. No full transfer was attempted; native offline acceptance remains unverified."
       ]
     },
     {
