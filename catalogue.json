@@ -93,10 +93,10 @@
     },
     {
       "file": "modules-data/animeav1-downloads.smod.json",
-      "version": "0.1.0-experimental.2",
-      "minHostVersion": 20,
-      "minAppVersion": "1.0.170",
-      "sha256": "0d996c22819b42f0a8fb19dee0624bf8d399657d95629777d2aa1697d4777545",
+      "version": "0.1.0-experimental.3",
+      "minHostVersion": 21,
+      "minAppVersion": "1.0.174",
+      "sha256": "308eefa601bc8142bb8b8dbfaa99dd52db514626c5807ba0a9c540a71ddc4ffb",
       "presentation": {
         "category": "Anime",
         "purpose": "AnimeAV1 downloads (experimental)",

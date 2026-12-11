@@ -1,4 +1,4 @@
-// Run with a Downloads app checkout that has content host 20:
+// Run with a Downloads app checkout that has content host 21:
 //   DOWNLOADS_APP_ROOT=/path/to/app npx tsx --test /path/to/this-file.mjs
 // On 2026-12-09 MP4Upload's embed page rendered <video-player id="m4p"> ... <video src="https://aN.mp4upload.com:183/d/<token>/video.mp4">
 // (N = 1..4 observed) instead of calling player.src(...). Synthetic IDs and tokens below.
@@ -11,6 +11,7 @@ import { test } from 'node:test';
 
 if (!process.env.DOWNLOADS_APP_ROOT) throw Error('Set DOWNLOADS_APP_ROOT to the Downloads app checkout');
 const { CONTENT_HOST_VERSION, createContentModuleApi, parseContentModuleDefinition } = await import(pathToFileURL(path.join(process.env.DOWNLOADS_APP_ROOT, 'native/core/content-module.ts')).href);
+const { assertDeclaredMediaUrl, splitDeclaredMediaOrigins } = await import(pathToFileURL(path.join(process.env.DOWNLOADS_APP_ROOT, 'native/modules/originPolicy.ts')).href);
 const file = new URL('../modules-data/animeav1-downloads.smod.json', import.meta.url);
 const text = readFileSync(file, 'utf8');
 const catalogue = JSON.parse(readFileSync(new URL('../catalogue.json', import.meta.url), 'utf8'));
@@ -20,12 +21,12 @@ const EMBED = 'https://www.mp4upload.com/embed-fixture10101.html';
 const EPISODE = 'https://animeav1.com/media/death-note/1?sourceEp=10101';
 
 test('definition, version, host floor and catalogue hash agree', () => {
-  assert(CONTENT_HOST_VERSION >= 20, 'this test needs an app with content host 20');
+  assert(CONTENT_HOST_VERSION >= 21, 'this test needs an app with content host 21');
   const definition = parseContentModuleDefinition(text);
-  assert.equal(definition.version, '0.1.0-experimental.2');
-  assert.equal(definition.minHostVersion, 20);
+  assert.equal(definition.version, '0.1.0-experimental.3');
+  assert.equal(definition.minHostVersion, 21);
   assert.equal(entry.version, definition.version);
-  assert.equal(entry.minHostVersion, 20);
+  assert.equal(entry.minHostVersion, 21);
   assert.equal(entry.sha256, createHash('sha256').update(text).digest('hex'));
   for (const host of HOSTS) assert(definition.origins.includes(host));
   assert(!definition.origins.some(o => o.includes('*')));
@@ -34,6 +35,16 @@ test('definition, version, host floor and catalogue hash agree', () => {
 test('a host 19 app refuses the definition', () => {
   const raw = JSON.parse(text); raw.minHostVersion = 19;
   assert.throws(() => parseContentModuleDefinition(JSON.stringify(raw)), /requires minHostVersion 20/);
+});
+
+test('host 21 media policy admits exactly the four declared :183 origins and nothing near them', () => {
+  const definition = parseContentModuleDefinition(text);
+  const { exactOrigins, allowedOriginSuffixes } = splitDeclaredMediaOrigins(definition.origins);
+  for (const host of HOSTS)
+    assert.doesNotThrow(() => assertDeclaredMediaUrl(`${host}/d/fixture-token/video.mp4`, [...exactOrigins], allowedOriginSuffixes));
+  for (const url of ['https://a5.mp4upload.com:183/d/t/video.mp4', 'https://a1.mp4upload.com:184/d/t/video.mp4',
+    'https://www.mp4upload.com:183/d/t/video.mp4', 'http://a1.mp4upload.com:183/d/t/video.mp4'])
+    assert.throws(() => assertDeclaredMediaUrl(url, [...exactOrigins], allowedOriginSuffixes), /undeclared media origin/, url);
 });
 
 const svelte = () => {
