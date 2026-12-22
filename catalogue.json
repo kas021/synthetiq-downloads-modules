@@ -161,10 +161,10 @@
     },
     {
       "file": "modules-data/kickassanime-downloads.smod.json",
-      "version": "0.1.0-experimental.5",
+      "version": "0.1.0-experimental.6",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "1b9aed9a911f17bebab67c30f7fb696b786fcf45307ab9ea418eefa453d55cb6",
+      "sha256": "69e526b17adb67c7bdfc88034de9218428c953f210b09bccecdfaa389f1acc2d",
       "presentation": {
         "category": "Anime",
         "language": "English",
@@ -172,6 +172,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/kickassanime.png"
       },
       "changelog": [
+        "0.1.0-experimental.6: The provider moved from kaa.lt to kaa.al (kaa.lt now answers every request, including search, with HTTP 301 to the same path on kaa.al). Requests, Referer and declared origin now use kaa.al; same API, same slugs, so saved title and episode references are unchanged. Video hosts (krussdomi), identity, audio and caption checks are unchanged. Host 16 unchanged. See SOURCE_REPAIR_2026_12_22.md.",
         "0.1.0-experimental.5: SUB routes now map the provider's subtitle documents (two caption origins declared) and require the Japanese episode record; DUB unchanged.",
         "Experimental.4: jump via the provider’s numbered page ranges and join the English presentation group; keep strict audio selection. Requires Downloads 1.0.147 / Host 16. See SOURCE_REPAIR_2026_11_05.md.",
         "0.1.0-experimental.3: English DUB from the stream's English audio track when it has one (strict language match, never Japanese). Needs content host 15.",

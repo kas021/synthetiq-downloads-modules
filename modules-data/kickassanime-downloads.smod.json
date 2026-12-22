@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "kickassanime-v1",
   "name": "KickAssAnime",
-  "version": "0.1.0-experimental.5",
+  "version": "0.1.0-experimental.6",
   "minHostVersion": 16,
   "moduleFamilyId": "kickassanime_v1",
   "moduleIdentity": "SP-VID-090-KICKASSANIME",
@@ -18,7 +18,7 @@
     }
   ],
   "origins": [
-    "https://kaa.lt",
+    "https://kaa.al",
     "https://krussdomi.com",
     "https://bl.krussdomi.com",
     "https://hls.krussdomi.com",
@@ -29,8 +29,8 @@
     "title": {
       "canonical": {
         "kind": "https",
-        "origin": "https://kaa.lt",
-        "template": "https://kaa.lt/{{sourceId}}",
+        "origin": "https://kaa.al",
+        "template": "https://kaa.al/{{sourceId}}",
         "values": {
           "sourceId": "boundedString"
         }
@@ -40,8 +40,8 @@
     "episode": {
       "canonical": {
         "kind": "https",
-        "origin": "https://kaa.lt",
-        "template": "https://kaa.lt/{{sourceId}}/ep-{{episodeNumber}}-{{sourceEpisodeId}}",
+        "origin": "https://kaa.al",
+        "template": "https://kaa.al/{{sourceId}}/ep-{{episodeNumber}}-{{sourceEpisodeId}}",
         "values": {
           "sourceId": "boundedString",
           "episodeNumber": "positiveInteger",
@@ -55,7 +55,7 @@
     "search": {
       "primary": {
         "request": {
-          "origin": "https://kaa.lt",
+          "origin": "https://kaa.al",
           "path": "/api/fsearch",
           "method": "POST",
           "headers": {
@@ -73,7 +73,7 @@
           "id": "slug",
           "href": {
             "kind": "template",
-            "origin": "https://kaa.lt",
+            "origin": "https://kaa.al",
             "template": "/{{slug}}",
             "values": {
               "slug": "slug"
@@ -85,7 +85,7 @@
           ],
           "image": {
             "kind": "template",
-            "origin": "https://kaa.lt",
+            "origin": "https://kaa.al",
             "template": "/image/poster/{{key}}.webp",
             "values": {
               "key": [
@@ -104,7 +104,7 @@
     },
     "details": {
       "request": {
-        "origin": "https://kaa.lt",
+        "origin": "https://kaa.al",
         "pathTemplate": {
           "template": "/api/show/{{sourceId}}",
           "values": {
@@ -128,7 +128,7 @@
         "year": "year",
         "image": {
           "kind": "template",
-          "origin": "https://kaa.lt",
+          "origin": "https://kaa.al",
           "template": "/image/poster/{{key}}.webp",
           "values": {
             "key": [
@@ -142,7 +142,7 @@
     "episodes": {
       "source": "request",
       "request": {
-        "origin": "https://kaa.lt",
+        "origin": "https://kaa.al",
         "pathTemplate": {
           "template": "/api/show/{{sourceId}}/episodes",
           "values": {
@@ -192,7 +192,7 @@
           "steps": [
             {
               "request": {
-                "origin": "https://kaa.lt",
+                "origin": "https://kaa.al",
                 "pathTemplate": {
                   "template": "/api/show/{{sourceId}}/episode/ep-{{episodeNumber}}-{{sourceEpisodeId}}",
                   "values": {
@@ -251,7 +251,7 @@
                 "method": "GET",
                 "headers": {
                   "Accept": "text/html,application/xhtml+xml",
-                  "Referer": "https://kaa.lt/"
+                  "Referer": "https://kaa.al/"
                 }
               },
               "response": {
@@ -325,7 +325,7 @@
           "steps": [
             {
               "request": {
-                "origin": "https://kaa.lt",
+                "origin": "https://kaa.al",
                 "pathTemplate": {
                   "template": "/api/show/{{sourceId}}/episode/ep-{{episodeNumber}}-{{sourceEpisodeId}}",
                   "values": {
@@ -384,7 +384,7 @@
                 "method": "GET",
                 "headers": {
                   "Accept": "text/html,application/xhtml+xml",
-                  "Referer": "https://kaa.lt/"
+                  "Referer": "https://kaa.al/"
                 }
               },
               "response": {
@@ -458,7 +458,7 @@
           "steps": [
             {
               "request": {
-                "origin": "https://kaa.lt",
+                "origin": "https://kaa.al",
                 "pathTemplate": {
                   "template": "/api/show/{{sourceId}}/episode/ep-{{episodeNumber}}-{{sourceEpisodeId}}",
                   "values": {
@@ -513,7 +513,7 @@
                 "method": "GET",
                 "headers": {
                   "Accept": "text/html,application/xhtml+xml",
-                  "Referer": "https://kaa.lt/"
+                  "Referer": "https://kaa.al/"
                 }
               },
               "response": {
@@ -566,7 +566,7 @@
           "steps": [
             {
               "request": {
-                "origin": "https://kaa.lt",
+                "origin": "https://kaa.al",
                 "pathTemplate": {
                   "template": "/api/show/{{sourceId}}/episode/ep-{{episodeNumber}}-{{sourceEpisodeId}}",
                   "values": {
@@ -621,7 +621,7 @@
                 "method": "GET",
                 "headers": {
                   "Accept": "text/html,application/xhtml+xml",
-                  "Referer": "https://kaa.lt/"
+                  "Referer": "https://kaa.al/"
                 }
               },
               "response": {
