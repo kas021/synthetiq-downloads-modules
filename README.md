@@ -24,6 +24,10 @@ Anime/Flux remove dead routes and compare media duration with the episode's stat
 
 Update the app first: **1.0.159 (160)** includes host17 and the current subtitle-less SUB handling. Module definitions alone cannot supply missing host features. Host floors remain per-entry; AniPM requires host17/app1.0.158 or newer.
 
+## 22 December 2026 KickAssAnime moved to kaa.al (not yet published)
+
+KickAssAnime 0.1.0-experimental.6: the provider moved from `kaa.lt` (now an HTTP 301 for every request) to `kaa.al` with the same API and slugs. Saved references are unchanged; host 16 unchanged. A quick health run the same day passed Synthetiq Anime, Flux, JustAnime, AnimeKai, AnimeAV1 and (after this change) KickAssAnime; AniPM is still behind a Cloudflare challenge. Details: [SOURCE_REPAIR_2026_12_22.md](SOURCE_REPAIR_2026_12_22.md).
+
 ## 11 December 2026 AnimeAV1 experimental.3 and Synthetiq Movies withdrawn (not yet published)
 
 - AnimeAV1 0.1.0-experimental.3 needs an app **with content host 21** (catalogue `minHostVersion` 21). MP4Upload serves its files only on port 183; host 21 downloads from an explicit HTTPS port only when the definition declares that exact origin, port included (here `a1`–`a4.mp4upload.com:183`). Older apps keep the AnimeAV1 they have installed and are asked to update the app.
@@ -69,16 +73,15 @@ MovieDB 0.1.0-experimental.7 only changes route order: the provider that answers
 
 | Source | Module version | Minimum content host |
 | --- | --- | --- |
-| Synthetiq Anime | 1.3.16 | 16 |
+| Synthetiq Anime | 1.3.17 | 16 |
 | AniPM | 0.1.0-experimental.5 | 17 |
-| Synthetiq Movies | 1.0.1-experimental.4 | 6 |
-| AnimeAV1 | 0.1.0-experimental.1 | 9 |
-| MovieDB | 0.1.0-experimental.9 | 19 |
-| Alpha Movies | 0.1.0-experimental.8 | 19 |
-| Synthetiq Flux | 1.0.0-experimental.7 | 16 |
-| JustAnime | 0.1.0-experimental.3 | 16 |
-| AnimeKai | 0.1.0-experimental.3 | 16 |
-| KickAssAnime | 0.1.0-experimental.5 | 16 |
+| AnimeAV1 | 0.1.0-experimental.3 | 21 |
+| Synthetiq Flux | 1.0.0-experimental.8 | 16 |
+| JustAnime | 0.1.0-experimental.5 | 16 |
+| AnimeKai | 0.1.0-experimental.4 | 16 |
+| KickAssAnime | 0.1.0-experimental.6 | 16 |
+
+The catalogue is anime-only. MovieDB, Alpha Movies and Synthetiq Movies are no longer listed; their definitions stay in `modules-data/` for existing installs.
 
 All entries remain experimental and non-recommended. Definitions passing fixtures or resolving a candidate does not guarantee a full download or provider uptime. Known limits include DNS-dependent media hosts (the Vidrock movie hosts fail on some home routers' DNS), AniPM's desktop bot challenge, AnimeAV1 origin-policy failures, Synthetiq Movies HTTP451, and rejection of image-wrapped film segments. Flux shares upstreams with Anime and is not an independent supplier.
 
