@@ -24,6 +24,15 @@ Anime/Flux remove dead routes and compare media duration with the episode's stat
 
 Update the app first: **1.0.159 (160)** includes host17 and the current subtitle-less SUB handling. Module definitions alone cannot supply missing host features. Host floors remain per-entry; AniPM requires host17/app1.0.158 or newer.
 
+## 30 December 2026 DUB audio, films and AnimeAV1 identity (not yet published)
+
+- English DUB could save Japanese audio: MegaPlay now serves some titles as one playlist with several audio tracks, Japanese first. Every MegaPlay DUB route now takes only the track labelled English and is refused when there is none: Synthetiq Anime 1.3.18, Flux 1.0.0-experimental.9, AnimeKai 0.1.0-experimental.5, JustAnime 0.1.0-experimental.6, AniPM 0.1.0-experimental.6.
+- Anime and Flux declare MegaPlay's current stream host, so their MegaPlay fallback works again.
+- Anime 1.3.19 and Flux 1.0.0-experimental.10 serve films again: a title AniKage labels `MOVIE` is checked against the title's stated duration. An episode of a series without a stated runtime is still refused.
+- AnimeAV1 0.1.0-experimental.4 reads the provider's MyAnimeList number, so a title is matched by exact ID.
+- AniPM could not be checked (bot challenge, not bypassed); its change is fixture-tested only. KickAssAnime is unchanged. Host floors are unchanged for every entry.
+- Details: [SOURCE_REPAIR_2026_12_30.md](SOURCE_REPAIR_2026_12_30.md).
+
 ## 22 December 2026 KickAssAnime moved to kaa.al (not yet published)
 
 KickAssAnime 0.1.0-experimental.6: the provider moved from `kaa.lt` (now an HTTP 301 for every request) to `kaa.al` with the same API and slugs. Saved references are unchanged; host 16 unchanged. A quick health run the same day passed Synthetiq Anime, Flux, JustAnime, AnimeKai, AnimeAV1 and (after this change) KickAssAnime; AniPM is still behind a Cloudflare challenge. Details: [SOURCE_REPAIR_2026_12_22.md](SOURCE_REPAIR_2026_12_22.md).
@@ -73,12 +82,12 @@ MovieDB 0.1.0-experimental.7 only changes route order: the provider that answers
 
 | Source | Module version | Minimum content host |
 | --- | --- | --- |
-| Synthetiq Anime | 1.3.17 | 16 |
-| AniPM | 0.1.0-experimental.5 | 17 |
-| AnimeAV1 | 0.1.0-experimental.3 | 21 |
-| Synthetiq Flux | 1.0.0-experimental.8 | 16 |
-| JustAnime | 0.1.0-experimental.5 | 16 |
-| AnimeKai | 0.1.0-experimental.4 | 16 |
+| Synthetiq Anime | 1.3.19 | 16 |
+| AniPM | 0.1.0-experimental.6 | 17 |
+| AnimeAV1 | 0.1.0-experimental.4 | 21 |
+| Synthetiq Flux | 1.0.0-experimental.10 | 16 |
+| JustAnime | 0.1.0-experimental.6 | 16 |
+| AnimeKai | 0.1.0-experimental.5 | 16 |
 | KickAssAnime | 0.1.0-experimental.6 | 16 |
 
 The catalogue is anime-only. MovieDB, Alpha Movies and Synthetiq Movies are no longer listed; their definitions stay in `modules-data/` for existing installs.
