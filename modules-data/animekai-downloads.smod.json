@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "animekai-v1",
   "name": "AnimeKai",
-  "version": "0.1.0-experimental.4",
+  "version": "0.1.0-experimental.5",
   "minHostVersion": 16,
   "moduleFamilyId": "animekai_v1",
   "moduleIdentity": "SP-VID-093-ANIMEKAI",
@@ -660,6 +660,9 @@
                 },
                 "quality": {
                   "value": "Auto"
+                },
+                "audioLanguage": {
+                  "value": "en"
                 }
               }
             }
@@ -822,6 +825,9 @@
                 },
                 "quality": {
                   "value": "Auto"
+                },
+                "audioLanguage": {
+                  "value": "en"
                 }
               }
             }

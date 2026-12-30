@@ -144,10 +144,10 @@
     },
     {
       "file": "modules-data/animekai-downloads.smod.json",
-      "version": "0.1.0-experimental.4",
+      "version": "0.1.0-experimental.5",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "66291933355696620d37019f6e1d8cbe553ec3d13df61caad6576437dcd4af5c",
+      "sha256": "32127fa1dcb330dbf0eee17d2772ac31cd2475211ebf5ea1e0a0209f2300410d",
       "presentation": {
         "category": "Anime",
         "language": "English",
@@ -155,6 +155,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/animekai.png"
       },
       "changelog": [
+        "0.1.0-experimental.5: English DUB now selects the stream's English audio track. MegaPlay serves some titles (for example Death Note) as one playlist with several audio tracks, Japanese first, for both SUB and DUB; the DUB routes saved the Japanese track. They now take only the track the playlist labels English and refuse the route when there is none. SUB, identity, episode and caption checks are unchanged. Host 16 unchanged. See SOURCE_REPAIR_2026_12_30.md.",
         "0.1.0-experimental.4: MegaPlay's decrypted stream rows now point at fetch1.nexabloom.top, which was not declared, so every SUB and DUB candidate was refused as an undeclared media origin. That one exact host is now declared (no wildcard), as in JustAnime experimental.4. The getSources enc payload still decrypts with the unchanged client-side AES-CBC key/IV (URL-safe Base64, a {file} object). Identity, runtime and caption checks are unchanged. Host 16 unchanged. See SOURCE_REPAIR_2026_12_09.md.",
         "0.1.0-experimental.3: Prefer the current MegaPlay descriptor endpoint, bind the requested audio explicitly and retain the legacy endpoint. Accept bounded plaintext source rows while preserving captions, exact episode and module identities. Candidate; full acceptance recorded separately.",
         "Experimental.2: bounded long-series HTML rows, verified caption CDN and English presentation group; full E1101 SUB checked. Requires Downloads 1.0.147 / Host 16. See SOURCE_REPAIR_2026_11_05.md.",
