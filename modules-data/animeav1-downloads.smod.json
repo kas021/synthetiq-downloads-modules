@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "animeav1-v1",
   "name": "AnimeAV1",
-  "version": "0.1.0-experimental.3",
+  "version": "0.1.0-experimental.4",
   "minHostVersion": 21,
   "moduleFamilyId": "animeav1_v1",
   "moduleIdentity": "SP-VID-060-ANIMEAV1",
@@ -129,14 +129,16 @@
         "bindings": {
           "title": "media.title",
           "description": "media.synopsis",
-          "count": "media.episodesCount"
+          "count": "media.episodesCount",
+          "malId": "media.malId"
         }
       },
       "itemPath": "",
       "fields": {
         "title": "title",
         "description": "description",
-        "episodeCount": "count"
+        "episodeCount": "count",
+        "externalId": "malId"
       }
     },
     "episodes": {

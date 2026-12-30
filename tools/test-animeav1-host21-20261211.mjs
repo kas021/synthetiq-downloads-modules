@@ -23,7 +23,7 @@ const EPISODE = 'https://animeav1.com/media/death-note/1?sourceEp=10101';
 test('definition, version, host floor and catalogue hash agree', () => {
   assert(CONTENT_HOST_VERSION >= 21, 'this test needs an app with content host 21');
   const definition = parseContentModuleDefinition(text);
-  assert.equal(definition.version, '0.1.0-experimental.3');
+  assert.equal(definition.version, '0.1.0-experimental.4');
   assert.equal(definition.minHostVersion, 21);
   assert.equal(entry.version, definition.version);
   assert.equal(entry.minHostVersion, 21);
