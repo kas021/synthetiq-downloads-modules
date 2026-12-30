@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "synthetiq-anime-v1",
   "name": "Synthetiq Anime",
-  "version": "1.3.18",
+  "version": "1.3.19",
   "minHostVersion": 16,
   "moduleFamilyId": "synthetiq_anime_v1",
   "moduleIdentity": "SP-VID-074-SYNTHETIQ-ANIME",
@@ -1813,6 +1813,501 @@
             "path": "selectedEpisode.runtime",
             "unit": "minutes"
           }
+        },
+        {
+          "id": "anikage-film",
+          "label": "AniKage · Koto film",
+          "variants": [
+            "sub"
+          ],
+          "steps": [
+            {
+              "request": {
+                "origin": "https://graphql.anilist.co",
+                "path": "/",
+                "method": "POST",
+                "body": {
+                  "query": "query($id:Int){Media(id:$id,type:ANIME){id idMal title{romaji native}}}",
+                  "variables": {
+                    "id": {
+                      "parameter": "contentId"
+                    }
+                  }
+                },
+                "headers": {
+                  "Accept": "application/json"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "responseMatches": [
+                {
+                  "path": "data.Media.id",
+                  "parameter": "contentId"
+                }
+              ],
+              "cacheWithinAttempt": true
+            },
+            {
+              "request": {
+                "origin": "https://anikage.cc",
+                "path": "/api/media/anime/browse",
+                "method": "GET",
+                "query": {
+                  "q": {
+                    "fromResponse": {
+                      "step": 0,
+                      "path": "data.Media.title.native"
+                    }
+                  }
+                },
+                "headers": {
+                  "Accept": "application/json",
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+                  "Referer": "https://anikage.cc/"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "jsonRowSelect": {
+                "itemsPath": "data",
+                "matchField": "anilistId",
+                "parameter": "contentId",
+                "resultField": "selectedAnikage"
+              },
+              "cacheWithinAttempt": true,
+              "responseMatches": [
+                {
+                  "path": "selectedAnikage.anilistId",
+                  "parameter": "contentId"
+                },
+                {
+                  "path": "selectedAnikage.format",
+                  "value": "MOVIE"
+                }
+              ]
+            },
+            {
+              "request": {
+                "origin": "https://anikage.cc",
+                "pathTemplate": {
+                  "template": "/api/media/anime/{{slug}}/episodes",
+                  "values": {
+                    "slug": {
+                      "fromResponse": {
+                        "step": 1,
+                        "path": "selectedAnikage.slug"
+                      }
+                    }
+                  }
+                },
+                "method": "GET",
+                "headers": {
+                  "Accept": "application/json",
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+                  "Referer": "https://anikage.cc/"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "cacheWithinAttempt": true,
+              "jsonRowSelect": {
+                "itemsPath": "",
+                "matchField": "number",
+                "parameter": "episodeNumber",
+                "maxRows": 5000,
+                "resultField": "selectedEpisode"
+              },
+              "responseMatches": [
+                {
+                  "path": "selectedEpisode.number",
+                  "parameter": "episodeNumber"
+                }
+              ]
+            },
+            {
+              "request": {
+                "origin": "https://anikage.cc",
+                "pathTemplate": {
+                  "template": "/api/media/anime/{{slug}}/episodes/{{episode}}/sources",
+                  "values": {
+                    "slug": {
+                      "fromResponse": {
+                        "step": 1,
+                        "path": "selectedAnikage.slug"
+                      }
+                    },
+                    "episode": {
+                      "fromResponse": {
+                        "step": 2,
+                        "path": "selectedEpisode.number"
+                      }
+                    }
+                  }
+                },
+                "method": "GET",
+                "query": {
+                  "provider": "koto",
+                  "lang": {
+                    "parameter": "language"
+                  }
+                },
+                "headers": {
+                  "Accept": "application/json",
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+                  "Referer": "https://anikage.cc/"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "cacheWithinAttempt": true
+            }
+          ],
+          "candidateSources": [
+            {
+              "shape": "array",
+              "path": "sources",
+              "variant": "sub",
+              "candidate": {
+                "id": {
+                  "value": "primary"
+                },
+                "label": [
+                  "label",
+                  "quality"
+                ],
+                "url": {
+                  "kind": "field",
+                  "paths": "url",
+                  "baseOrigin": "https://og.bakayaro.live"
+                },
+                "kind": {
+                  "value": "hls"
+                },
+                "quality": "quality"
+              }
+            }
+          ],
+          "headers": {
+            "Accept": "*/*",
+            "Origin": "https://anikage.cc",
+            "Referer": "https://anikage.cc/"
+          },
+          "subtitlesByLanguage": {
+            "sub": {
+              "itemsPath": "subtitles",
+              "item": {
+                "id": [
+                  "label",
+                  "file"
+                ],
+                "label": [
+                  "label",
+                  "lang",
+                  "language"
+                ],
+                "language": [
+                  "language",
+                  "lang",
+                  "label"
+                ],
+                "format": {
+                  "value": "unknown"
+                },
+                "url": {
+                  "kind": "field",
+                  "paths": [
+                    "file",
+                    "url"
+                  ],
+                  "baseOrigin": "https://og.bakayaro.live"
+                },
+                "default": "default",
+                "includeIf": [
+                  {
+                    "path": "kind",
+                    "equals": [
+                      "captions",
+                      "subtitles"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "expectedDuration": {
+            "step": 1,
+            "path": "selectedAnikage.duration",
+            "unit": "minutes"
+          },
+          "runWhenNoCandidates": true
+        },
+        {
+          "id": "anikage-film-dub",
+          "label": "AniKage · Koto film DUB",
+          "variants": [
+            "dub"
+          ],
+          "steps": [
+            {
+              "request": {
+                "origin": "https://graphql.anilist.co",
+                "path": "/",
+                "method": "POST",
+                "body": {
+                  "query": "query($id:Int){Media(id:$id,type:ANIME){id idMal title{romaji native}}}",
+                  "variables": {
+                    "id": {
+                      "parameter": "contentId"
+                    }
+                  }
+                },
+                "headers": {
+                  "Accept": "application/json"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "responseMatches": [
+                {
+                  "path": "data.Media.id",
+                  "parameter": "contentId"
+                }
+              ],
+              "cacheWithinAttempt": true
+            },
+            {
+              "request": {
+                "origin": "https://anikage.cc",
+                "path": "/api/media/anime/browse",
+                "method": "GET",
+                "query": {
+                  "q": {
+                    "fromResponse": {
+                      "step": 0,
+                      "path": "data.Media.title.native"
+                    }
+                  }
+                },
+                "headers": {
+                  "Accept": "application/json",
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+                  "Referer": "https://anikage.cc/"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "jsonRowSelect": {
+                "itemsPath": "data",
+                "matchField": "anilistId",
+                "parameter": "contentId",
+                "resultField": "selectedAnikage"
+              },
+              "cacheWithinAttempt": true,
+              "responseMatches": [
+                {
+                  "path": "selectedAnikage.anilistId",
+                  "parameter": "contentId"
+                },
+                {
+                  "path": "selectedAnikage.format",
+                  "value": "MOVIE"
+                }
+              ]
+            },
+            {
+              "request": {
+                "origin": "https://anikage.cc",
+                "pathTemplate": {
+                  "template": "/api/media/anime/{{slug}}/episodes",
+                  "values": {
+                    "slug": {
+                      "fromResponse": {
+                        "step": 1,
+                        "path": "selectedAnikage.slug"
+                      }
+                    }
+                  }
+                },
+                "method": "GET",
+                "headers": {
+                  "Accept": "application/json",
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+                  "Referer": "https://anikage.cc/"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "cacheWithinAttempt": true,
+              "jsonRowSelect": {
+                "itemsPath": "",
+                "matchField": "number",
+                "parameter": "episodeNumber",
+                "maxRows": 5000,
+                "resultField": "selectedEpisode"
+              },
+              "responseMatches": [
+                {
+                  "path": "selectedEpisode.number",
+                  "parameter": "episodeNumber"
+                }
+              ]
+            },
+            {
+              "request": {
+                "origin": "https://anikage.cc",
+                "pathTemplate": {
+                  "template": "/api/media/anime/{{slug}}/episodes/{{episode}}/sources",
+                  "values": {
+                    "slug": {
+                      "fromResponse": {
+                        "step": 1,
+                        "path": "selectedAnikage.slug"
+                      }
+                    },
+                    "episode": {
+                      "fromResponse": {
+                        "step": 2,
+                        "path": "selectedEpisode.number"
+                      }
+                    }
+                  }
+                },
+                "method": "GET",
+                "query": {
+                  "provider": "koto",
+                  "lang": {
+                    "parameter": "language"
+                  }
+                },
+                "headers": {
+                  "Accept": "application/json",
+                  "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
+                  "Referer": "https://anikage.cc/"
+                }
+              },
+              "response": {
+                "format": "json"
+              },
+              "cacheWithinAttempt": true,
+              "extractUrl": {
+                "path": "embedOptions",
+                "select": {
+                  "valuePath": "url",
+                  "origin": "https://megaplay.buzz",
+                  "pathPrefixes": [
+                    "/videojs/stream/"
+                  ]
+                },
+                "resultField": "selectedEmbed",
+                "fields": {
+                  "server": {
+                    "pathSegment": 2
+                  },
+                  "realId": {
+                    "pathSegment": 3
+                  },
+                  "audio": {
+                    "pathSegment": 4
+                  }
+                }
+              },
+              "responseMatches": [
+                {
+                  "path": "selectedEmbed.audio",
+                  "parameter": "language"
+                }
+              ]
+            }
+          ],
+          "candidateSources": [
+            {
+              "shape": "array",
+              "path": "sources",
+              "variant": "dub",
+              "candidate": {
+                "id": {
+                  "value": "direct"
+                },
+                "label": [
+                  "label",
+                  "quality"
+                ],
+                "url": {
+                  "kind": "field",
+                  "paths": "url",
+                  "baseOrigin": "https://og.bakayaro.live"
+                },
+                "kind": {
+                  "value": "hls"
+                },
+                "quality": "quality",
+                "audioLanguage": {
+                  "value": "en"
+                }
+              }
+            }
+          ],
+          "headers": {
+            "Accept": "*/*",
+            "Origin": "https://anikage.cc",
+            "Referer": "https://anikage.cc/"
+          },
+          "subtitlesByLanguage": {
+            "dub": {
+              "itemsPath": "subtitles",
+              "item": {
+                "id": [
+                  "label",
+                  "file"
+                ],
+                "label": [
+                  "label",
+                  "lang",
+                  "language"
+                ],
+                "language": [
+                  "language",
+                  "lang",
+                  "label"
+                ],
+                "format": {
+                  "value": "unknown"
+                },
+                "url": {
+                  "kind": "field",
+                  "paths": [
+                    "file",
+                    "url"
+                  ],
+                  "baseOrigin": "https://og.bakayaro.live"
+                },
+                "default": "default",
+                "includeIf": [
+                  {
+                    "path": "kind",
+                    "equals": [
+                      "captions",
+                      "subtitles"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
+          "expectedDuration": {
+            "step": 1,
+            "path": "selectedAnikage.duration",
+            "unit": "minutes"
+          },
+          "runWhenNoCandidates": true
         }
       ]
     }

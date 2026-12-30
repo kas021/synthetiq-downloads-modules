@@ -7,10 +7,10 @@
   "modules": [
     {
       "file": "modules-data/synthetiq-anime.smod.json",
-      "version": "1.3.18",
+      "version": "1.3.19",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "4c76ebae58d3b024a96eb3d8bc68bc59e6866a71802a263045639ff9a4a862bb",
+      "sha256": "1d44fb712f501732b35067c6695c08006ee765058b251e3ec18ab879fbf09d1d",
       "presentation": {
         "category": "Anime",
         "purpose": "Synthetiq Anime downloads (experimental)",
@@ -23,6 +23,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/synthetiq-anime.png"
       },
       "changelog": [
+        "1.3.19: Films resolve again. AniKage lists a film as one episode with no episode runtime, so every route refused it (the 14 November rule: no stated runtime, no download). Two film routes (SUB, English DUB) now run only when the ordinary routes return nothing, only for a title AniKage itself labels MOVIE, and compare the media length with that title's stated duration under the same tolerance. Series episodes without a stated runtime are still refused. Same supplier, origins, identity, audio and caption checks. Host 16 unchanged. See SOURCE_REPAIR_2026_12_30.md.",
         "1.3.18: English DUB now selects the stream's English audio track. MegaPlay serves some titles (for example Death Note) as one playlist with several audio tracks, Japanese first, for both SUB and DUB; the DUB routes saved the Japanese track. They now take only the track the playlist labels English and refuse the route when there is none. The MegaPlay fallback also declares the exact host fetch1.nexabloom.top that MegaPlay now answers from (already declared by JustAnime and AnimeKai). SUB, identity, episode, duration and caption checks are unchanged. Host 16 unchanged. See SOURCE_REPAIR_2026_12_30.md.",
         "1.3.17: MegaPlay embed links listed by AniKage moved from /stream/s-2/<id>/<audio> to /videojs/stream/s-2/<id>/<audio>; the DUB route and the MegaPlay fallback read the new path (same exact origin megaplay.buzz, same audio check). Host 16 unchanged. See SOURCE_REPAIR_2026_12_11.md.",
         "1.3.16: Removes routes to a provider that no longer answers (the cause of 12-second waits before fallback) and two routes that can no longer match; episode length is checked against the episode's own stated runtime. Host 16 unchanged. See SOURCE_REPAIR_2026_11_14.md.",
@@ -92,10 +93,10 @@
     },
     {
       "file": "modules-data/synthetiq-flux.smod.json",
-      "version": "1.0.0-experimental.9",
+      "version": "1.0.0-experimental.10",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "cf2d58a034e2c84ce273a5109897c4ec2b8d19c1e32aaf22eaca5ec1bdba92f3",
+      "sha256": "a42d2efecaec08a0b07d6bed2b514904d5857a9d6a36e9274c9159844d192748",
       "presentation": {
         "category": "Anime",
         "purpose": "Synthetiq Flux downloads (experimental)",
@@ -108,6 +109,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/synthetiq-flux.png"
       },
       "changelog": [
+        "1.0.0-experimental.10: same film routes as Synthetiq Anime 1.3.19 (MOVIE titles only, length checked against the title's stated duration). Host 16 unchanged. See SOURCE_REPAIR_2026_12_30.md.",
         "1.0.0-experimental.9: same English DUB audio-track selection and MegaPlay fallback host as Synthetiq Anime 1.3.18. Host 16 unchanged. See SOURCE_REPAIR_2026_12_30.md.",
         "1.0.0-experimental.8: same MegaPlay embed path move as Synthetiq Anime 1.3.17 (Koto DUB and the MegaPlay fallback). Host 16 unchanged. See SOURCE_REPAIR_2026_12_11.md.",
         "1.0.0-experimental.7: Removes routes to a provider that no longer answers and a route that can no longer match; episode length is checked against the episode's own stated runtime. Host 16 unchanged.",

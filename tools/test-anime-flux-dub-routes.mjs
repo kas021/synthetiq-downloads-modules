@@ -2,6 +2,9 @@
 // Fixture shapes mirror the AniKage/MegaPlay responses observed on 2026-11-13 (synthetic IDs and hosts only).
 // 2026-12-11: AniKage now lists MegaPlay embeds under /videojs/stream/s-2/<id>/<audio> (was /stream/s-2/...);
 // mode.legacyEmbedPath serves the old shape, which the repaired definitions no longer accept.
+// 2026-12-30: film routes (anikage-film, anikage-film-dub) serve only titles AniKage labels MOVIE. The fixture title
+// here has no format, so they always fail at that identity step (bare "resolve") and never request media; the
+// assertions on the three ordinary routes are unchanged. Film behaviour: test-anime-flux-film-routes-20261230.mjs.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -16,6 +19,16 @@ const load = stem => parseContentModuleDefinition(readFileSync(new URL(`../modul
 const anime = load('synthetiq-anime');
 const flux = load('synthetiq-flux');
 const ids = definition => definition.capabilities.download.alternatives.map(route => route.id);
+const { routeFailureOutcome } = await import(pathToFileURL(path.join(process.env.DOWNLOADS_APP_ROOT, 'native/modules/attemptDiagnosticsModel.ts')).href);
+const filmRoute = failure => failure.alternativeId === 'anikage-film' || failure.alternativeId === 'anikage-film-dub';
+// Ordinary routes keep their exact classification; a film route may only add a bare "resolve" (not a MOVIE title).
+function ordinaryFailures(failures) {
+  for (const failure of failures.filter(filmRoute)) {
+    assert.equal(failure.stage, 'resolve', JSON.stringify(failure));
+    assert.equal(failure.reason, undefined, JSON.stringify(failure));
+  }
+  return failures.filter(failure => !filmRoute(failure));
+}
 
 // mode.embedAudio: audio named by the returned MegaPlay embed path (null = no embed offered)
 // mode.kotoSources: whether Koto returns direct proxy tokens for the requested audio
@@ -80,8 +93,8 @@ test('dead AniKage providers, dead Vidhawk routes and echo-identity legacy route
   // 12 s request timeout and cached tickets return HTTP 502 for every playlist.
   // Anime `megaplay` / Flux `anikage` required slug/number/subType echoes that the live
   // sources response no longer carries, so they failed every request unclassified.
-  assert.deepEqual(ids(anime), ['anikage-megaplay', 'anikage', 'anikage-megaplay-2']);
-  assert.deepEqual(ids(flux), ['anikage-megaplay', 'anikage-koto-dub', 'anikage-megaplay-2']);
+  assert.deepEqual(ids(anime), ['anikage-megaplay', 'anikage', 'anikage-megaplay-2', 'anikage-film', 'anikage-film-dub']);
+  assert.deepEqual(ids(flux), ['anikage-megaplay', 'anikage-koto-dub', 'anikage-megaplay-2', 'anikage-film', 'anikage-film-dub']);
   for (const definition of [anime, flux])
     for (const route of definition.capabilities.download.alternatives)
       for (const step of route.steps)
@@ -215,7 +228,8 @@ for (const [name, definition, href] of [
   test(`${name} DUB renamed embed field reads invalid, not unavailable`, async () => {
     const { result, failures } = await failuresFor(definition, href, 'dub', { rename: { from: 'embedOptions', to: 'embeds' } });
     assert.notEqual(result, 'resolved');
-    assert.ok(failures.length && failures.every(failure => failure.reason === 'invalid'), JSON.stringify(failures));
+    const ordinary = ordinaryFailures(failures);
+    assert.ok(ordinary.length === 2 && ordinary.every(failure => failure.reason === 'invalid'), JSON.stringify(failures));
   });
 
   for (const language of ['sub', 'dub'])
@@ -259,6 +273,8 @@ const durationReasons = failures => failures.filter(failure => failure.reason ==
 test('every AniKage route reads its expected duration from the exact episode row', () => {
   for (const definition of [anime, flux])
     for (const route of definition.capabilities.download.alternatives) {
+      // Film routes read the MOVIE title's stated duration instead (see the film-routes test file).
+      if (route.id === 'anikage-film' || route.id === 'anikage-film-dub') continue;
       assert.deepEqual(route.expectedDuration, { step: 2, path: 'selectedEpisode.runtime', unit: 'minutes' }, route.id);
       assert.equal(route.steps[2].jsonRowSelect.resultField, 'selectedEpisode');
       assert.equal(route.steps[2].jsonRowSelect.parameter, 'episodeNumber');
@@ -291,7 +307,10 @@ for (const [name, definition, href] of [
     for (const mediaSeconds of [24 * 60, 47 * 60]) {
       const { result, failures, calls } = await inspectEpisode(definition, href, language, { runtime: null, mediaSeconds });
       assert.ok(result instanceof Error, `media ${mediaSeconds}s must not be accepted without an episode runtime`);
-      assert.ok(failures.length && failures.every(failure => failure.reason === 'invalid'), JSON.stringify(failures));
+      const ordinary = ordinaryFailures(failures);
+      assert.ok(ordinary.length === 2 && ordinary.every(failure => failure.reason === 'invalid'), JSON.stringify(failures));
+      // What the app shows: a failed source, never "not available for this audio".
+      assert.deepEqual(routeFailureOutcome(result.message).sources, ['failed'], result.message);
       assert.equal(calls.some(url => url.origin === 'https://og.bakayaro.live' && !url.pathname.startsWith('/CAP')), false, 'no playlist inspected');
     }
   });
