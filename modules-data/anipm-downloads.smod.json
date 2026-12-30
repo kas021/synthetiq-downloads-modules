@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "anipm-v1",
   "name": "AniPM",
-  "version": "0.1.0-experimental.5",
+  "version": "0.1.0-experimental.6",
   "minHostVersion": 17,
   "moduleFamilyId": "anipm-v1",
   "moduleIdentity": "SP-VID-084-ANIPM",
@@ -1170,7 +1170,10 @@
               "label",
               "file.quality",
               "file.label"
-            ]
+            ],
+            "audioLanguage": {
+              "value": "en"
+            }
           },
           "headers": {
             "Accept": "*/*",

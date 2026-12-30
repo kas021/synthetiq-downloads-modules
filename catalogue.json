@@ -43,10 +43,10 @@
     },
     {
       "file": "modules-data/anipm-downloads.smod.json",
-      "version": "0.1.0-experimental.5",
+      "version": "0.1.0-experimental.6",
       "minHostVersion": 17,
       "minAppVersion": "1.0.158",
-      "sha256": "bee9559db739c70c40645593bc58679c5ca666276d88edbf1219751f382af5bb",
+      "sha256": "d452904cd2b4585cf0b801626d8c428c97bdb4d948370c1c48e415c36cd7a666",
       "presentation": {
         "category": "Anime",
         "language": "English SUB / DUB",
@@ -54,6 +54,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/anipm.png"
       },
       "changelog": [
+        "0.1.0-experimental.6: The MegaPlay backup DUB route now takes only the audio track the playlist labels English and refuses the route when there is none (MegaPlay serves some titles as one playlist with several audio tracks, Japanese first). No other change. Not checked live: the provider shows a bot challenge to the workstation, which is not bypassed; fixture-tested only. Host 17 unchanged. See SOURCE_REPAIR_2026_12_30.md.",
         "0.1.0-experimental.5: Current session route with explicit Japanese (SUB, captions mapped) and English (DUB) audio. Requires Downloads 1.0.158 / Host 17 for bounded query-parameter capture. Unverified on a device; desktop HTTP clients receive a bot challenge.",
         "0.1.0-experimental.4: Publishes the observed caption and media CDN suffix declarations so installed experimental.3 clients receive the update. Exact source/audio identities and Host 11 compatibility are unchanged; unknown origins remain rejected. Experimental pending physical acceptance.",
         "0.1.0-experimental.3: Requires Host 11 quality inspection and bounded caption cancellation; response media, caption and playlist hosts require module-declared exact origins or strict DNS suffixes. Preserves exact-language muxed MegaPlay routes and source identity. Current Player 0.1.0-beta.4 also prioritizes muxed MegaPlay.",
