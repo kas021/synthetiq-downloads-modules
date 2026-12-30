@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "justanime-v1",
   "name": "JustAnime",
-  "version": "0.1.0-experimental.5",
+  "version": "0.1.0-experimental.6",
   "minHostVersion": 16,
   "moduleFamilyId": "justanime_v1",
   "moduleIdentity": "SP-VID-091-JUSTANIME",
@@ -319,7 +319,10 @@
                 "kind": {
                   "value": "hls"
                 },
-                "quality": "quality"
+                "quality": "quality",
+                "audioLanguage": {
+                  "value": "en"
+                }
               }
             }
           ],

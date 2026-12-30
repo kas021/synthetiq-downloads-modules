@@ -128,10 +128,10 @@
     },
     {
       "file": "modules-data/justanime-downloads.smod.json",
-      "version": "0.1.0-experimental.5",
+      "version": "0.1.0-experimental.6",
       "minHostVersion": 16,
       "minAppVersion": "1.0.147",
-      "sha256": "bed04442982f01f82641eba0928b882138b2cf8159296c14303775b22de76997",
+      "sha256": "ac3c63af0edec0c9ea63e0b3ffd639ba6eae9bcc64e054578bd499937095366b",
       "presentation": {
         "category": "Anime",
         "language": "English",
@@ -139,6 +139,7 @@
         "iconUrl": "https://raw.githubusercontent.com/kas021/synthetiq-downloads-modules/main/assets/module-icons/justanime.png"
       },
       "changelog": [
+        "0.1.0-experimental.6: The MegaPlay DUB route now takes only the audio track the playlist labels English and refuses the route when there is none. The provider's playlist already lists only English for DUB; this keeps it that way if MegaPlay's several-audio playlists (Japanese first) ever pass through unchanged. No other change. Host 16 unchanged. See SOURCE_REPAIR_2026_12_30.md.",
         "0.1.0-experimental.5: Adds the provider's own Onyx server as a second route after MegaPlay, so SUB and DUB no longer depend on MegaPlay alone. Onyx is a different supplier (burned-in English subtitles on SUB, no subtitle sidecars; media on *.megavid.se through the provider's core.justanime.to playlist proxy, with the provider's stated Referer https://animex.one/). Onyx SUB has no caption file, so the app uses it only as a last-resort captionless route. MegaPlay stays first; identity, runtime and caption checks are unchanged. Host 16 unchanged. See SOURCE_HEALTH_2026_12_11.md.",
         "0.1.0-experimental.4: The provider's MegaPlay stream rows now come from fetch1.nexabloom.top, which was not declared, so every SUB and DUB route was refused as an undeclared media origin. That one exact host is now declared (no wildcard). Identity, runtime and caption checks are unchanged. Host 16 unchanged. See SOURCE_RELIABILITY_2026_12_08.md.",
         "0.1.0-experimental.3: Search rows carry the provider's AniList ID and details its stated MAL ID; full search is primary so exact titles are not dropped.",
