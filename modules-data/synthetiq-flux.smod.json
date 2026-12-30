@@ -2,7 +2,7 @@
   "schema": "synthetiq-downloads/content-module/3",
   "id": "synthetiq-flux-v1",
   "name": "Synthetiq Flux",
-  "version": "1.0.0-experimental.8",
+  "version": "1.0.0-experimental.9",
   "minHostVersion": 16,
   "moduleFamilyId": "synthetiq_flux_v1",
   "moduleIdentity": "SP-VID-077-SYNTHETIQ-FLUX",
@@ -18,6 +18,7 @@
     "https://anikage.cc",
     "https://megaplay.buzz",
     "https://fetch.nexabloom.top",
+    "https://fetch1.nexabloom.top",
     "https://*.broforgotsave.online",
     "https://*.eclipseharbor.space",
     "https://*.midnightvale.top",
@@ -1358,7 +1359,10 @@
                 "kind": {
                   "value": "hls"
                 },
-                "quality": "quality"
+                "quality": "quality",
+                "audioLanguage": {
+                  "value": "en"
+                }
               }
             }
           ],
@@ -1655,30 +1659,67 @@
               "cacheWithinAttempt": true
             }
           ],
-          "candidatesPath": "items",
-          "candidate": {
-            "id": {
-              "value": "primary"
+          "candidateSources": [
+            {
+              "shape": "array",
+              "path": "items",
+              "variant": "sub",
+              "candidate": {
+                "id": {
+                  "value": "primary"
+                },
+                "label": {
+                  "value": "HLS"
+                },
+                "url": {
+                  "kind": "field",
+                  "paths": [
+                    "file",
+                    "url",
+                    "file.file",
+                    "file.url",
+                    "sources.0.file",
+                    "sources.0.url"
+                  ],
+                  "baseOrigin": "https://megaplay.buzz"
+                },
+                "kind": {
+                  "value": "hls"
+                }
+              }
             },
-            "label": {
-              "value": "HLS"
-            },
-            "url": {
-              "kind": "field",
-              "paths": [
-                "file",
-                "url",
-                "file.file",
-                "file.url",
-                "sources.0.file",
-                "sources.0.url"
-              ],
-              "baseOrigin": "https://megaplay.buzz"
-            },
-            "kind": {
-              "value": "hls"
+            {
+              "shape": "array",
+              "path": "items",
+              "variant": "dub",
+              "candidate": {
+                "id": {
+                  "value": "primary"
+                },
+                "label": {
+                  "value": "HLS"
+                },
+                "url": {
+                  "kind": "field",
+                  "paths": [
+                    "file",
+                    "url",
+                    "file.file",
+                    "file.url",
+                    "sources.0.file",
+                    "sources.0.url"
+                  ],
+                  "baseOrigin": "https://megaplay.buzz"
+                },
+                "kind": {
+                  "value": "hls"
+                },
+                "audioLanguage": {
+                  "value": "en"
+                }
+              }
             }
-          },
+          ],
           "headers": {
             "Accept": "*/*",
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36",
